@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "group_name": "Quilombo da Serra",
+    "tagline": "Capoeira, cultura e comunidade em Taboão da Serra",
+    "address": "Travessa Irati, 175",
+    "address_note": "Jardim Record (em alguns mapas aparece como Jardim Trianon)",
+    "city": "Taboão da Serra - SP",
+    "cep": "06783-195",
+    "whatsapp": null,
+    "instagram": null,
+    "facebook": null,
+    "youtube": null,
+    "email": null
+  },
+  "classes": [
+    { "weekday": 6, "start_time": "10:00", "end_time": "11:00", "title": "Aula de capoeira", "audience": "" },
+    { "weekday": 6, "start_time": "11:00", "end_time": "12:00", "title": "Aula de capoeira", "audience": "" }
+  ],
+  "events": [
+    {
+      "title": "Roda aberta (exemplo)",
+      "description": "Evento de exemplo: edite ou exclua no painel. Roda aberta para alunos, visitantes e a comunidade.",
+      "starts_at": "2026-12-19T10:00:00-03:00",
+      "ends_at": "2026-12-19T12:00:00-03:00",
+      "location_name": "Sede do Quilombo da Serra",
+      "address": "Travessa Irati, 175 - Jardim Record, Taboão da Serra - SP"
+    }
+  ]
+}

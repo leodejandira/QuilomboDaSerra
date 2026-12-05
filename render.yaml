@@ -1,0 +1,14 @@
+# Blueprint do Render: New → Blueprint → selecione este repositório.
+services:
+  - type: web
+    name: quilombo-da-serra
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
