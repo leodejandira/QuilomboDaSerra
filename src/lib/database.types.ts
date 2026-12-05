@@ -56,6 +56,31 @@ export type ClassRow = {
   created_at: string
 }
 
+export type PhotoRow = {
+  id: string
+  path: string
+  caption: string
+  position: number
+  created_at: string
+}
+
+export type SignupRow = {
+  id: string
+  name: string
+  age: number | null
+  whatsapp: string
+  email: string | null
+  guardian_name: string | null
+  class_id: string | null
+  message: string
+  consent: boolean
+  contacted: boolean
+  created_at: string
+}
+
+/** Colunas que o visitante pode enviar (privilégio por coluna no banco). */
+export type SignupInput = Pick<SignupRow, 'name' | 'age' | 'whatsapp' | 'email' | 'guardian_name' | 'class_id' | 'message' | 'consent'>
+
 type Generated = 'id' | 'created_at' | 'updated_at'
 
 export type Database = {
@@ -67,6 +92,21 @@ export type Database = {
       posts: Table<PostRow, Omit<PostRow, Generated> & { id?: string }>
       events: Table<EventRow, Omit<EventRow, Generated>>
       classes: Table<ClassRow, Omit<ClassRow, Generated>>
+      photos: Table<PhotoRow, Omit<PhotoRow, Generated>>
+      signups: {
+        Row: SignupRow
+        Insert: SignupInput
+        Update: Pick<SignupRow, 'contacted'>
+        Relationships: [
+          {
+            foreignKeyName: 'signups_class_id_fkey'
+            columns: ['class_id']
+            isOneToOne: false
+            referencedRelation: 'classes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: { [_ in never]: never }
     Functions: { is_admin: { Args: Record<PropertyKey, never>; Returns: boolean } }

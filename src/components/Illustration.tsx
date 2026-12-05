@@ -1,8 +1,9 @@
-// Ilustrações próprias, minimalistas, usadas quando a publicação não tem capa.
+// Ilustrações usadas quando a publicação não tem capa (arquivos em public/illustrations).
 
 const INK = '#1d1a16'
 
-function Berimbau() {
+/** Arte do topo quando ainda não há fotos cadastradas. */
+export function Berimbau() {
   return (
     <svg viewBox="0 0 400 300" role="img" aria-label="Berimbau">
       <rect width="400" height="300" fill="#f1e4c8" />
@@ -16,51 +17,15 @@ function Berimbau() {
   )
 }
 
-function Ginga() {
-  const figure = (x: number, flip: number) => (
-    <g transform={`translate(${x} 0) scale(${flip} 1)`} fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="0" cy="88" r="16" fill={INK} stroke="none" />
-      <path d="M-6 112 L 14 172" />
-      <path d="M2 128 C 30 120, 46 104, 56 86" />
-      <path d="M2 132 C -24 146, -40 150, -56 142" />
-      <path d="M14 172 L 48 222 L 44 246" />
-      <path d="M14 172 L -30 212 L -58 232" />
-    </g>
-  )
-  return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Dois capoeiristas na ginga">
-      <rect width="400" height="300" fill="#e6efe4" />
-      <ellipse cx="200" cy="252" rx="170" ry="14" fill="#1f3d2b" opacity="0.15" />
-      {figure(120, 1)}
-      {figure(282, -1)}
-    </svg>
-  )
-}
-
-function Roda() {
-  const people = Array.from({ length: 14 }, (_, i) => {
-    const a = (i / 14) * Math.PI * 2
-    return { x: 200 + Math.cos(a) * 112, y: 150 + Math.sin(a) * 92 }
-  })
-  return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Roda de capoeira">
-      <rect width="400" height="300" fill="#1f3d2b" />
-      <ellipse cx="200" cy="150" rx="112" ry="92" fill="none" stroke="#d9a441" strokeWidth="2" strokeDasharray="4 10" />
-      {people.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r="11" fill={i % 4 === 0 ? '#b5532c' : '#f1e4c8'} />
-      ))}
-      <path d="M176 168 C 186 132, 214 132, 224 168" fill="none" stroke="#d9a441" strokeWidth="8" strokeLinecap="round" />
-      <circle cx="200" cy="124" r="9" fill="#d9a441" />
-    </svg>
-  )
-}
-
-// O berimbau fica por último: ele já é a arte do topo da página inicial.
-const VARIANTS = [Ginga, Roda, Berimbau]
+// Na ordem das publicações: história, graduação, associação.
+const COVERS = [
+  { src: '/illustrations/jogo.webp', alt: 'Dois capoeiristas jogando' },
+  { src: '/illustrations/cordao.webp', alt: 'Corda de graduação da capoeira', contain: true },
+  { src: '/illustrations/roda.webp', alt: 'Roda de capoeira com o mestre tocando berimbau' },
+]
 
 export function Illustration({ index }: { index: number }) {
-  const Variant = VARIANTS[index % VARIANTS.length]
-  return <Variant />
+  const cover = COVERS[index % COVERS.length]
+  const className = 'contain' in cover ? 'illustration illustration--contain' : 'illustration'
+  return <img className={className} src={cover.src} alt={cover.alt} loading="lazy" />
 }
-
-export { Berimbau }

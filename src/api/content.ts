@@ -1,4 +1,13 @@
-import type { ClassRow, Database, EventRow, PostRow, SettingsRow } from '../lib/database.types'
+import type {
+  ClassRow,
+  Database,
+  EventRow,
+  PhotoRow,
+  PostRow,
+  SettingsRow,
+  SignupInput,
+  SignupRow,
+} from '../lib/database.types'
 import { MEDIA_BUCKET, supabase } from '../lib/supabase'
 import { unwrap } from './unwrap'
 
@@ -91,4 +100,51 @@ export async function saveClass(input: Insert<'classes'>, id?: string): Promise<
 
 export async function deleteClass(id: string): Promise<void> {
   unwrap(await supabase.from('classes').delete().eq('id', id))
+}
+
+// --- fotos ---
+
+export async function listPhotos(): Promise<PhotoRow[]> {
+  return unwrap(await supabase.from('photos').select().order('position').order('created_at'))
+}
+
+export async function uploadPhotos(files: File[], startPosition: number): Promise<void> {
+  for (const [i, file] of files.entries()) {
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
+    const path = `gallery/${crypto.randomUUID()}.${ext}`
+    unwrap(await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: file.type }))
+    unwrap(await supabase.from('photos').insert({ path, caption: '', position: startPosition + i }))
+  }
+}
+
+export async function updatePhoto(id: string, patch: Partial<Pick<PhotoRow, 'caption' | 'position'>>): Promise<void> {
+  unwrap(await supabase.from('photos').update(patch).eq('id', id))
+}
+
+export async function deletePhoto(photo: PhotoRow): Promise<void> {
+  unwrap(await supabase.storage.from(MEDIA_BUCKET).remove([photo.path]))
+  unwrap(await supabase.from('photos').delete().eq('id', photo.id))
+}
+
+// --- pré-inscrições ---
+
+/** Enviado por visitantes: sem retorno, pois só o admin pode ler a tabela. */
+export async function createSignup(input: SignupInput): Promise<void> {
+  unwrap(await supabase.from('signups').insert(input))
+}
+
+export type SignupWithClass = SignupRow & { classes: Pick<ClassRow, 'weekday' | 'start_time' | 'title'> | null }
+
+export async function listSignups(): Promise<SignupWithClass[]> {
+  return unwrap(
+    await supabase.from('signups').select('*, classes(weekday, start_time, title)').order('created_at', { ascending: false }),
+  )
+}
+
+export async function setSignupContacted(id: string, contacted: boolean): Promise<void> {
+  unwrap(await supabase.from('signups').update({ contacted }).eq('id', id))
+}
+
+export async function deleteSignup(id: string): Promise<void> {
+  unwrap(await supabase.from('signups').delete().eq('id', id))
 }

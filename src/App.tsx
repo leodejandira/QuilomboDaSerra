@@ -4,6 +4,8 @@ import { RequireAdmin } from './auth/RequireAdmin'
 import { Layout } from './components/Layout'
 import { AdminLayout } from './pages/admin/AdminLayout'
 import { ClassesAdmin } from './pages/admin/ClassesAdmin'
+import { PhotosAdmin } from './pages/admin/PhotosAdmin'
+import { SignupsAdmin } from './pages/admin/SignupsAdmin'
 import { EventForm } from './pages/admin/EventForm'
 import { EventsAdmin } from './pages/admin/EventsAdmin'
 import { Login } from './pages/admin/Login'
@@ -12,9 +14,11 @@ import { PostsAdmin } from './pages/admin/PostsAdmin'
 import { SettingsForm } from './pages/admin/SettingsForm'
 import { ClassesPage } from './pages/ClassesPage'
 import { EventsPage } from './pages/EventsPage'
+import { GalleryPage } from './pages/GalleryPage'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { PostPage } from './pages/PostPage'
+import { SignupPage } from './pages/SignupPage'
 
 export function App() {
   return (
@@ -26,6 +30,8 @@ export function App() {
             <Route path="publicacoes/:slug" element={<PostPage />} />
             <Route path="eventos" element={<EventsPage />} />
             <Route path="aulas" element={<ClassesPage />} />
+            <Route path="galeria" element={<GalleryPage />} />
+            <Route path="inscricao" element={<SignupPage />} />
             <Route path="admin/login" element={<Login />} />
             <Route path="*" element={<NotFound />} />
           </Route>
@@ -35,10 +41,12 @@ export function App() {
             <Route path="publicacoes" element={<PostsAdmin />} />
             <Route path="publicacoes/nova" element={<PostForm />} />
             <Route path="publicacoes/:id" element={<PostForm />} />
+            <Route path="fotos" element={<PhotosAdmin />} />
             <Route path="eventos" element={<EventsAdmin />} />
             <Route path="eventos/novo" element={<EventForm />} />
             <Route path="eventos/:id" element={<EventForm />} />
             <Route path="aulas" element={<ClassesAdmin />} />
+            <Route path="inscricoes" element={<SignupsAdmin />} />
             <Route path="informacoes" element={<SettingsForm />} />
           </Route>
         </Routes>

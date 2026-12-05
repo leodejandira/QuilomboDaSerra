@@ -75,7 +75,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   background: var(--green); color: var(--cream);
 }
 .brand { display: flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
-.brand__mark { color: var(--ochre); }
+.brand__logo { width: 40px; height: 40px; border-radius: 50%; }
 .topbar nav { display: flex; gap: 1.5rem; }
 .topbar nav a { color: var(--cream); text-decoration: none; opacity: 0.8; font-weight: 500; }
 .topbar nav a.active, .topbar nav a:hover { opacity: 1; box-shadow: inset 0 -2px var(--ochre); }
@@ -117,6 +117,8 @@ button:disabled { opacity: 0.55; cursor: default; }
 
 .cover { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--sand); }
 .cover img, .cover svg { width: 100%; height: 100%; object-fit: cover; }
+.cover .illustration { background: #f3e7cf; }
+.cover .illustration--contain { object-fit: contain; padding: 8%; background: #fae9d1; }
 
 /* publicação */
 .post__title { margin-top: 1rem; }
@@ -222,3 +224,52 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--ochre); out
   .topbar nav.open { display: flex; }
   .form .grid-2 { grid-template-columns: 1fr; }
 }
+
+/* topo com fotos */
+.hero--photos { position: relative; min-height: min(78vh, 640px); padding: 0; display: flex; align-items: flex-end; overflow: hidden; }
+.hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; opacity: 0; transition: opacity 1.2s ease; }
+.hero__photo.active { opacity: 1; }
+.hero__shade { position: absolute; inset: 0; background: linear-gradient(to right, rgb(20 34 25 / 0.93) 0%, rgb(20 34 25 / 0.8) 32%, rgb(20 34 25 / 0.15) 62%, rgb(20 34 25 / 0) 80%); }
+.hero--photos { align-items: center; }
+@media (max-width: 860px) {
+  .hero--photos { align-items: flex-end; }
+  .hero__shade { background: linear-gradient(to top, rgb(20 34 25 / 0.95) 0%, rgb(20 34 25 / 0.7) 50%, rgb(20 34 25 / 0.05) 100%); }
+}
+.hero__content { position: relative; padding-block: 3rem 4.5rem; max-width: 1100px; }
+.hero__content h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
+.hero__dots { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; }
+.hero__dots .dot { background: rgb(247 240 225 / 0.45); }
+.hero__dots .dot.active { background: var(--ochre); }
+.hero__caption { position: absolute; bottom: 1.2rem; right: max(1.25rem, calc((100% - 1100px) / 2)); margin: 0; font-size: 0.85rem; opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { .hero__photo { transition: none; } }
+
+/* chamadas */
+.nav-cta { padding: 0.4rem 1rem; opacity: 1 !important; box-shadow: none !important; }
+.topbar nav { align-items: center; }
+.cta-block { margin-top: 1.5rem; }
+
+/* galeria */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
+.gallery__item { padding: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.gallery__item:hover { background: var(--sand); }
+.gallery__item:hover img { transform: scale(1.04); }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgb(20 18 15 / 0.92); display: grid; place-items: center; padding: 1.5rem; }
+.lightbox figure { margin: 0; max-width: min(1100px, 100%); }
+.lightbox img { max-height: 82vh; margin-inline: auto; border-radius: 10px; }
+.lightbox figcaption { color: var(--cream); text-align: center; margin-top: 0.75rem; }
+.lightbox__close { position: absolute; top: 1rem; right: 1rem; }
+
+/* pré-inscrição */
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.signup { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.signup.done { opacity: 0.65; }
+.signup__message { font-style: italic; margin-top: 0.4rem; }
+
+/* admin de fotos */
+.upload { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+.photo-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.photo-admin__item { display: grid; gap: 0.6rem; padding: 0.75rem; }
+.photo-admin__item img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; width: 100%; }
+.photo-admin__caption { display: flex; gap: 0.4rem; }
+.photo-admin__caption input { flex: 1; min-width: 0; }

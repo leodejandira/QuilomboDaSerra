@@ -1,40 +1,26 @@
 import { Link } from 'react-router-dom'
-import { listClasses, listPosts, listUpcomingEvents } from '../api/content'
+import { listClasses, listPhotos, listPosts, listUpcomingEvents } from '../api/content'
 import { ClassSchedule } from '../components/ClassSchedule'
 import { EventItem } from '../components/EventItem'
-import { Berimbau } from '../components/Illustration'
+import { Hero } from '../components/Hero'
 import { useSettings } from '../components/Layout'
 import { Location } from '../components/Location'
 import { PostCarousel } from '../components/PostCarousel'
-import { SocialLinks } from '../components/SocialLinks'
 import { useAsync } from '../hooks/useAsync'
 
 export function Home() {
   const settings = useSettings()
+  const photos = useAsync(listPhotos)
   const posts = useAsync(listPosts)
   const events = useAsync(() => listUpcomingEvents(3))
   const classes = useAsync(listClasses)
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__inner">
-          <div>
-            <p className="eyebrow">Grupo de capoeira</p>
-            <h1>{settings.group_name}</h1>
-            <p className="hero__tagline">{settings.tagline}</p>
-            <div className="hero__actions">
-              <Link className="button" to="/aulas">Ver horários das aulas</Link>
-              <Link className="button secondary" to="/eventos">Próximos eventos</Link>
-            </div>
-            <SocialLinks settings={settings} />
-          </div>
-          <div className="hero__art"><Berimbau /></div>
-        </div>
-      </section>
+      {!photos.loading && <Hero settings={settings} photos={photos.data ?? []} />}
 
       <section className="container section">
-        <h2 className="section__title">Publicações</h2>
+        <h2 className="section__title">Conheça a capoeira</h2>
         {posts.error ? <p className="error">{posts.error}</p> : <PostCarousel posts={posts.data ?? []} />}
       </section>
 
@@ -56,6 +42,7 @@ export function Home() {
             <Link to="/aulas">Detalhes →</Link>
           </div>
           {classes.data && <ClassSchedule classes={classes.data} />}
+          <Link className="button cta-block" to="/inscricao">Faça sua pré-inscrição</Link>
         </div>
       </section>
 

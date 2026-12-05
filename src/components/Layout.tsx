@@ -10,6 +10,7 @@ const NAV = [
   { to: '/', label: 'Início', end: true },
   { to: '/eventos', label: 'Eventos' },
   { to: '/aulas', label: 'Aulas' },
+  { to: '/galeria', label: 'Galeria' },
 ]
 
 export function Layout() {
@@ -25,7 +26,7 @@ export function Layout() {
     <div className="app">
       <header className="topbar">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand__mark" aria-hidden="true">◐</span>
+          <img className="brand__logo" src="/logo.png" alt="" width={40} height={40} />
           {s.group_name}
         </Link>
         <button className="menu-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
@@ -37,6 +38,7 @@ export function Layout() {
               {item.label}
             </NavLink>
           ))}
+          <Link className="button nav-cta" to="/inscricao" onClick={() => setOpen(false)}>Pré-inscrição</Link>
         </nav>
       </header>
 

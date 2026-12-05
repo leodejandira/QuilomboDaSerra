@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { listClasses } from '../api/content'
 import { ClassSchedule } from '../components/ClassSchedule'
 import { useSettings } from '../components/Layout'
@@ -21,6 +22,7 @@ export function ClassesPage() {
         {classes.error && <p className="error">{classes.error}</p>}
         {classes.data && <ClassSchedule classes={classes.data} />}
       </div>
+      <Link className="button cta-block" to="/inscricao">Faça sua pré-inscrição</Link>
 
       <h2 className="section__title">Local</h2>
       <Location settings={settings} />

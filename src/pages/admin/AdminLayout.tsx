@@ -3,8 +3,10 @@ import { useAuth } from '../../auth/AuthProvider'
 
 const TABS = [
   { to: '/admin/publicacoes', label: 'Publicações' },
+  { to: '/admin/fotos', label: 'Fotos' },
   { to: '/admin/eventos', label: 'Eventos' },
   { to: '/admin/aulas', label: 'Aulas' },
+  { to: '/admin/inscricoes', label: 'Inscrições' },
   { to: '/admin/informacoes', label: 'Informações e redes' },
 ]
 

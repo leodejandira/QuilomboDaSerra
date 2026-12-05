@@ -45,4 +45,18 @@ console.log(`✓ ${data.classes.length} horários de aula`)
 must(await supabase.from('events').insert(data.events))
 console.log(`✓ ${data.events.length} evento(s)`)
 
+// Imagens iniciais do carrossel do topo (só se ainda não houver fotos).
+const existing = must(await supabase.from('photos').select('id'))
+if (!existing.length) {
+  const images = (await readdir(new URL('gallery/', seedDir))).filter((f) => /\.(webp|jpe?g|png)$/.test(f)).sort()
+  for (const [position, file] of images.entries()) {
+    const path = `gallery/${file}`
+    const ext = file.split('.').pop()
+    const bytes = await readFile(new URL(`gallery/${file}`, seedDir))
+    must(await supabase.storage.from('media').upload(path, bytes, { contentType: `image/${ext === 'jpg' ? 'jpeg' : ext}` }))
+    must(await supabase.from('photos').insert({ path, caption: '', position }))
+  }
+  console.log(`✓ ${images.length} imagens no carrossel`)
+}
+
 await supabase.auth.signOut()

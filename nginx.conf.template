@@ -1,3 +1,9 @@
+# Atrás do proxy do Render o protocolo real chega em X-Forwarded-Proto.
+map $http_x_forwarded_proto $origin_scheme {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+
 server {
     listen ${PORT};
     root /usr/share/nginx/html;
@@ -6,6 +12,11 @@ server {
     # SPA: rotas do React Router caem no index.html
     location / {
         try_files $uri /index.html;
+        add_header Cache-Control "no-cache";
+
+        # Prévia de links: as meta tags precisam de URL absoluta.
+        sub_filter '__ORIGIN__' '$origin_scheme://$host';
+        sub_filter_once off;
     }
 
     location /assets/ {
