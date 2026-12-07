@@ -292,12 +292,25 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
 
 /* números de impacto */
 .impact { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-.impact strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1; }
-.impact span { font-weight: 600; }
-.impact__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(28 26 23 / 0.2); }
-.impact__cta p { margin: 0; font-weight: 600; }
-.button--ink { background: var(--ink); color: var(--paper); }
-.button--ink:hover { background: #000; color: var(--paper); }
+.impact strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 4vw, 2.6rem); line-height: 1; }
+.impact span { display: block; font-weight: 600; font-size: 0.88rem; line-height: 1.25; }
+.band--compact { padding-block: 1.3rem 1.4rem; }
+
+/* barra de doação na faixa amarela */
+.donate-bar { margin-top: 1.1rem; background: var(--ink); color: var(--paper); border-radius: 14px; padding: 0.75rem 1.3rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; }
+.donate-bar__title { font-family: var(--display); font-size: 1.6rem; line-height: 1; letter-spacing: 0.02em; color: var(--yellow); }
+.donate-bar__label { font-size: 0.9rem; opacity: 0.85; }
+.donate-bar code { background: #2d2a25; color: #fff; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.95rem; word-break: break-all; }
+.donate-bar button { background: var(--yellow); color: var(--ink); padding: 0.55rem 1rem; font-size: 0.9rem; }
+.donate-bar button:hover { background: #f3c459; }
+.donate-bar__more { margin-left: auto; color: var(--yellow); font-weight: 700; font-size: 0.95rem; text-underline-offset: 3px; }
+.donate-bar__more:hover { color: #f3c459; }
+@media (max-width: 600px) {
+  .donate-bar { padding: 1rem; }
+  .donate-bar code { flex: 1 1 100%; text-align: center; }
+  .donate-bar button { flex: 1; }
+  .donate-bar__more { flex: 1 1 100%; margin-left: 0; text-align: center; }
+}
 
 /* quem somos */
 .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
@@ -415,7 +428,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
 .pix__key { font-size: 1rem; background: none; padding: 0; word-break: break-all; flex: 1; min-width: 12ch; }
 
 /* selo de destaque e reconhecimentos */
-.hero__badge { display: inline-block; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 0.9rem; }
+.hero__badge { display: table; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 0.9rem; text-decoration: none; }
+.hero__badge:hover { background: #f3c459; color: var(--ink); }
+.hero__badge span { display: inline-block; transition: transform 0.15s; }
+.hero__badge:hover span { transform: translateX(3px); }
+#reconhecimentos { scroll-margin-top: 6rem; }
 .recognitions { display: grid; gap: 1.75rem; }
 .recognitions .seal + .seal { border-top: 1px solid #4a443c; padding-top: 1.5rem; }
 .recognitions a { color: var(--yellow); }

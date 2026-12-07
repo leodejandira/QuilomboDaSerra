@@ -35,7 +35,11 @@ export function Hero({ settings, photos }: { settings: SettingsRow; photos: Phot
       ))}
       <div className="hero__shade" />
       <div className="container hero__content">
-        {settings.hero_badge && <p className="hero__badge">★ {settings.hero_badge}</p>}
+        {settings.hero_badge && (
+          <Link className="hero__badge" to="/o-espaco#reconhecimentos" title="Saiba de onde vem esse reconhecimento">
+            ★ {settings.hero_badge} <span aria-hidden="true">→</span>
+          </Link>
+        )}
         <p className="eyebrow">Jardim Trianon · Taboão da Serra · desde 2000</p>
         <h1>{settings.group_name}</h1>
         <p className="hero__tagline">{settings.tagline}</p>

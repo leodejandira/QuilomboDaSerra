@@ -23,7 +23,7 @@ export function AboutPage() {
         </section>
       )}
 
-      <section className="band band--yellow">
+      <section className="band band--yellow band--compact">
         <div className="container">
           <ImpactNumbers />
         </div>

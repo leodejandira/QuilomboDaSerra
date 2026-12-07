@@ -62,7 +62,7 @@ export function CultureSeal() {
 export function Recognitions() {
   const items = useItems('recognition')
   return (
-    <div className="recognitions">
+    <div className="recognitions" id="reconhecimentos">
       {items.map((r) => (
         <div key={r.id} className="seal">
           <p className="eyebrow">Reconhecimento</p>

@@ -1,0 +1,122 @@
+diff --git a/src/pages/Home.tsx b/src/pages/Home.tsx
+index a8b217b..8bdf1c2 100644
+--- a/src/pages/Home.tsx
++++ b/src/pages/Home.tsx
+@@ -6,7 +6,6 @@ import { Hero } from '../components/Hero'
+ import { Axes, ImpactNumbers, Partners, Recognitions, SdgList } from '../components/Institutional'
+ import { Location } from '../components/Location'
+ import { PostCarousel } from '../components/PostCarousel'
+-import { Support } from '../components/Support'
+ import { useAsync } from '../hooks/useAsync'
+ import { useSettings } from '../lib/site'
+ 
+@@ -27,11 +26,13 @@ export function Home() {
+       <section className="band band--yellow">
+         <div className="container">
+           <ImpactNumbers />
++          <div className="impact__cta">
++            <p>Toda essa história é mantida pela comunidade e por doações.</p>
++            <Link className="button button--ink" to="/apoie">Apoie o Espaço</Link>
++          </div>
+         </div>
+       </section>
+ 
+-      <Support id="apoie" />
+-
+       <section className="container section intro">
+         <div>
+           <p className="eyebrow">Quem somos</p>
+diff --git a/src/styles.css b/src/styles.css
+index 09dc76d..d2abdbb 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -294,6 +294,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
+ .impact { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+ .impact strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1; }
+ .impact span { font-weight: 600; }
++.impact__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(28 26 23 / 0.2); }
++.impact__cta p { margin: 0; font-weight: 600; }
++.button--ink { background: var(--ink); color: var(--paper); }
++.button--ink:hover { background: #000; color: var(--paper); }
+ 
+ /* quem somos */
+ .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+@@ -395,15 +399,17 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
+ @media (max-width: 700px) { .list-editor__row { grid-template-columns: 1fr; } }
+ 
+ /* apoie */
+-.support { background: var(--green-soft); padding-block: 3rem; border-top: 8px solid var(--green); }
+-.support__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: start; }
+-.support h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); }
++.support { background: var(--green-soft); padding-block: 2rem; border-top: 6px solid var(--green); }
++.support__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
++.support h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
++.support .lead { font-size: 1rem; margin-bottom: 0; }
+ .support .eyebrow { color: var(--green); }
+-.support__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+-.support__ways { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+-.support__ways li { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.1rem; border: 1px solid #c4dbbd; }
+-.support__ways h3 { font-size: 1.35rem; margin-bottom: 0.3rem; color: var(--green); }
+-.support__ways p { margin: 0; font-size: 0.93rem; color: var(--muted); }
++.support__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0; }
++.support__actions + .pix { margin-top: 1rem; }
++.support__ways { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
++.support__ways li { border-left: 3px solid var(--green); padding: 0.1rem 0 0.1rem 0.8rem; }
++.support__ways h3 { font-size: 1.2rem; margin: 0; color: var(--green); }
++.support__ways p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+ .pix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; background: var(--surface); border: 1px dashed var(--green); border-radius: 12px; padding: 0.75rem 1rem; }
+ .pix__label { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); }
+ .pix__key { font-size: 1rem; background: none; padding: 0; word-break: break-all; flex: 1; min-width: 12ch; }
+diff --git a/supabase/seed/institutional.json b/supabase/seed/institutional.json
+index b57f466..3990386 100644
+--- a/supabase/seed/institutional.json
++++ b/supabase/seed/institutional.json
+@@ -571,29 +571,13 @@
+       "highlight": false,
+       "position": 28
+     },
+-    {
+-      "kind": "support",
+-      "title": "Doação em dinheiro",
+-      "body": "Fale com a gente pelo WhatsApp para doar e saber como a sua contribuição é usada.",
+-      "link": "",
+-      "highlight": false,
+-      "position": 0
+-    },
+     {
+       "kind": "support",
+       "title": "Natal Solidário",
+       "body": "Apadrinhe uma criança do projeto com roupa, calçado e brinquedo.",
+       "link": "",
+       "highlight": false,
+-      "position": 1
+-    },
+-    {
+-      "kind": "support",
+-      "title": "Alimentos, roupas e brinquedos",
+-      "body": "Recebemos doações para as ações solidárias e as festas da comunidade.",
+-      "link": "",
+-      "highlight": false,
+-      "position": 2
++      "position": 0
+     },
+     {
+       "kind": "support",
+@@ -601,7 +585,7 @@
+       "body": "Vista a camisa do Espaço: R$ 70.",
+       "link": "",
+       "highlight": false,
+-      "position": 3
++      "position": 1
+     },
+     {
+       "kind": "support",
+@@ -609,7 +593,7 @@
+       "body": "Professores, oficineiros e voluntários fazem o Espaço acontecer. Venha somar!",
+       "link": "",
+       "highlight": false,
+-      "position": 4
++      "position": 2
+     },
+     {
+       "kind": "recognition",

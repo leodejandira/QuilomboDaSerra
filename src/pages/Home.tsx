@@ -6,6 +6,7 @@ import { Hero } from '../components/Hero'
 import { Axes, ImpactNumbers, Partners, Recognitions, SdgList } from '../components/Institutional'
 import { Location } from '../components/Location'
 import { PostCarousel } from '../components/PostCarousel'
+import { DonateBar } from '../components/Support'
 import { useAsync } from '../hooks/useAsync'
 import { useSettings } from '../lib/site'
 
@@ -23,13 +24,10 @@ export function Home() {
     <>
       {!photos.loading && <Hero settings={settings} photos={(photos.data ?? []).slice(0, HERO_PHOTOS)} />}
 
-      <section className="band band--yellow">
+      <section className="band band--yellow band--compact">
         <div className="container">
           <ImpactNumbers />
-          <div className="impact__cta">
-            <p>Toda essa história é mantida pela comunidade e por doações.</p>
-            <Link className="button button--ink" to="/apoie">Apoie o Espaço</Link>
-          </div>
+          <DonateBar />
         </div>
       </section>
 

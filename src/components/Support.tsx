@@ -1,22 +1,47 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useItems, useSettings } from '../lib/site'
 import { socialLinks } from '../lib/social'
 
 const DONATION_MESSAGE = (group: string) => `Olá! Quero apoiar o ${group} com uma doação 💛`
 
-/** Botão que copia a chave Pix. */
-function CopyPix({ pix }: { pix: string }) {
+/** Copia um texto e mostra "copiada" por alguns segundos. */
+function useCopy(text: string) {
   const [copied, setCopied] = useState(false)
-
   async function copy() {
     try {
-      await navigator.clipboard.writeText(pix)
+      await navigator.clipboard.writeText(text)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2500)
     } catch {
-      window.prompt('Copie a chave Pix:', pix)
+      window.prompt('Copie a chave Pix:', text)
     }
   }
+  return { copied, copy }
+}
+
+/** Barra escura da faixa amarela da página inicial: Pix e link para /apoie. */
+export function DonateBar() {
+  const { donation_pix: pix } = useSettings()
+  const { copied, copy } = useCopy(pix)
+  return (
+    <div className="donate-bar">
+      <span className="donate-bar__title">Apoie o Espaço</span>
+      {pix && (
+        <>
+          <span className="donate-bar__label">Pix</span>
+          <code>{pix}</code>
+          <button type="button" onClick={() => void copy()}>{copied ? 'Chave copiada!' : 'Copiar chave'}</button>
+        </>
+      )}
+      <Link className="donate-bar__more" to="/apoie">{pix ? 'Outras formas de apoiar →' : 'Saiba como apoiar →'}</Link>
+    </div>
+  )
+}
+
+/** Botão que copia a chave Pix. */
+function CopyPix({ pix }: { pix: string }) {
+  const { copied, copy } = useCopy(pix)
 
   return (
     <div className="pix">

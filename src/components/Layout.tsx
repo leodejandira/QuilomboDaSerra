@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { getSettings, listItems } from '../api/content'
 import { useAsync } from '../hooks/useAsync'
 import type { SiteData } from '../lib/site'
@@ -21,9 +21,31 @@ async function loadSite(): Promise<SiteData> {
   return { settings, items }
 }
 
+/** Ao trocar de página, volta ao topo; com #âncora, rola até ela (espera a página desenhar). */
+function useScrollOnNavigate(ready: boolean) {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (!ready) return
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return
+    }
+    let tries = 0
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el || ++tries > 20) {
+        window.clearInterval(timer)
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }, 100)
+    return () => window.clearInterval(timer)
+  }, [pathname, hash, ready])
+}
+
 export function Layout() {
   const site = useAsync(loadSite)
   const [open, setOpen] = useState(false)
+  useScrollOnNavigate(!site.loading)
 
   if (site.loading) return <p className="center muted">Carregando…</p>
   if (site.error || !site.data) return <p className="center error">Não foi possível carregar o site.</p>

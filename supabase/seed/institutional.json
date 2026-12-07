@@ -22,7 +22,7 @@
       17
     ],
     "donation_text": "O Espaço Cultura no Beco é mantido pela comunidade, por parceiros e por doações. Toda ajuda faz diferença: dinheiro, itens, tempo ou talento.",
-    "donation_pix": "",
+    "donation_pix": "espacoculturanobeco@gmail.com",
     "donation_url": "",
     "hero_badge": "Patrimônio cultural e educacional de Taboão da Serra"
   },
@@ -62,7 +62,7 @@
     {
       "kind": "impact",
       "title": "2000",
-      "body": "ano em que tudo começou, com a Dona Rosa",
+      "body": "ano em que tudo começou",
       "link": "",
       "highlight": false,
       "position": 0
@@ -78,7 +78,7 @@
     {
       "kind": "impact",
       "title": "1.500",
-      "body": "pessoas participam dos eventos",
+      "body": "pessoas nos eventos",
       "link": "",
       "highlight": false,
       "position": 2
@@ -86,7 +86,7 @@
     {
       "kind": "impact",
       "title": "+2.000",
-      "body": "pessoas já beneficiadas",
+      "body": "pessoas beneficiadas",
       "link": "",
       "highlight": false,
       "position": 3
@@ -598,7 +598,7 @@
     {
       "kind": "recognition",
       "title": "Patrimônio cultural e educacional de Taboão da Serra",
-      "body": "O Projeto de Lei nº 119/2026, aprovado pela Câmara Municipal em 17/11/2026, autoriza o reconhecimento do Espaço como organização de interesse social e patrimônio cultural e educacional do município.",
+      "body": "Em 17/11/2026, a Câmara Municipal de Taboão da Serra aprovou o Projeto de Lei nº 119/2026, que autoriza a Prefeitura a reconhecer o Espaço Cultura no Beco como organização de interesse social e patrimônio cultural e educacional do município.",
       "link": "",
       "highlight": false,
       "position": 0
