@@ -51,7 +51,7 @@ export function SettingsForm() {
       </fieldset>
 
       <fieldset>
-        <legend>Endereço das aulas</legend>
+        <legend>Endereço do Espaço</legend>
         <label>Rua e número<input name="address" defaultValue={s.address} /></label>
         <label>Observação<input name="address_note" defaultValue={s.address_note} placeholder="Bairro, referência…" /></label>
         <div className="grid-2">

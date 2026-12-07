@@ -56,8 +56,8 @@ export function PhotosAdmin() {
     <>
       <h1>Fotos</h1>
       <p className="muted">
-        As fotos aparecem no carrossel do topo da página inicial e na Galeria, nesta ordem. Use fotos na horizontal e
-        tenha autorização de quem aparece nelas, principalmente das crianças.
+        As 5 primeiras fotos passam no topo da página inicial, então deixe fotos na horizontal no começo da lista.
+        Todas aparecem na Galeria. Tenha autorização de quem aparece nelas, principalmente das crianças.
       </p>
 
       <form className="card upload" onSubmit={onUpload}>
@@ -66,7 +66,7 @@ export function PhotosAdmin() {
       </form>
 
       {error && <p className="error">{error}</p>}
-      {!list.length && <p className="muted">Nenhuma foto ainda. Sem fotos, o topo do site mostra a ilustração do berimbau.</p>}
+      {!list.length && <p className="muted">Nenhuma foto ainda. Sem fotos, o topo do site mostra a foto da fachada.</p>}
 
       <div className="photo-admin">
         {list.map((photo, i) => (

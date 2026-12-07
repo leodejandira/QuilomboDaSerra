@@ -3,10 +3,15 @@ import { listClasses, listPhotos, listPosts, listUpcomingEvents } from '../api/c
 import { ClassSchedule } from '../components/ClassSchedule'
 import { EventItem } from '../components/EventItem'
 import { Hero } from '../components/Hero'
+import { Axes, CultureSeal, ImpactNumbers, Partners, SdgList } from '../components/Institutional'
 import { useSettings } from '../components/Layout'
 import { Location } from '../components/Location'
 import { PostCarousel } from '../components/PostCarousel'
+import { MISSAO } from '../content/institucional'
 import { useAsync } from '../hooks/useAsync'
+
+/** Quantas fotos (as primeiras da aba Fotos) passam no topo. */
+const HERO_PHOTOS = 5
 
 export function Home() {
   const settings = useSettings()
@@ -17,37 +22,81 @@ export function Home() {
 
   return (
     <>
-      {!photos.loading && <Hero settings={settings} photos={photos.data ?? []} />}
+      {!photos.loading && <Hero settings={settings} photos={(photos.data ?? []).slice(0, HERO_PHOTOS)} />}
+
+      <section className="band band--yellow">
+        <div className="container">
+          <ImpactNumbers />
+        </div>
+      </section>
+
+      <section className="container section intro">
+        <div>
+          <p className="eyebrow">Quem somos</p>
+          <h2>Cultura que nasce no beco e transforma territórios</h2>
+        </div>
+        <div>
+          <p className="lead">{MISSAO}</p>
+          <Link to="/o-espaco">Conheça nossa história →</Link>
+        </div>
+      </section>
 
       <section className="container section">
-        <h2 className="section__title">Conheça a capoeira</h2>
+        <p className="eyebrow">O que fazemos</p>
+        <h2>Eixos de atuação</h2>
+        <Axes />
+      </section>
+
+      <section className="container section">
+        <div className="section__head">
+          <div>
+            <p className="eyebrow">Histórias e projetos</p>
+            <h2>Do Beco para o mundo</h2>
+          </div>
+        </div>
         {posts.error ? <p className="error">{posts.error}</p> : <PostCarousel posts={posts.data ?? []} />}
       </section>
 
       <section className="container section grid-2">
         <div>
           <div className="section__head">
-            <h2 className="section__title">Próximos eventos</h2>
+            <h2>Agenda</h2>
             <Link to="/eventos">Ver calendário →</Link>
           </div>
           {events.data?.length ? (
             events.data.map((e) => <EventItem key={e.id} event={e} />)
           ) : (
-            !events.loading && <p className="muted">Nenhum evento agendado no momento.</p>
+            !events.loading && <p className="muted">Nenhum evento agendado no momento. Acompanhe pelo Instagram!</p>
           )}
         </div>
         <div>
           <div className="section__head">
-            <h2 className="section__title">Aulas</h2>
-            <Link to="/aulas">Detalhes →</Link>
+            <h2>Atividades da semana</h2>
+            <Link to="/atividades">Todas →</Link>
           </div>
           {classes.data && <ClassSchedule classes={classes.data} />}
           <Link className="button cta-block" to="/inscricao">Faça sua pré-inscrição</Link>
         </div>
       </section>
 
+      <section className="band band--ink">
+        <div className="container grid-2">
+          <CultureSeal />
+          <div>
+            <p className="eyebrow">Parcerias e articulações</p>
+            <Partners />
+          </div>
+        </div>
+      </section>
+
       <section className="container section">
-        <h2 className="section__title">Onde estamos</h2>
+        <p className="eyebrow">Agenda 2030 da ONU</p>
+        <h2>Objetivos de Desenvolvimento Sustentável</h2>
+        <SdgList />
+      </section>
+
+      <section className="container section">
+        <h2>Onde estamos</h2>
         <Location settings={settings} />
       </section>
     </>

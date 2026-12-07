@@ -22,7 +22,7 @@ export function Location({ settings }: { settings: SettingsRow }) {
       </div>
       <iframe
         className="map"
-        title="Mapa do local das aulas"
+        title="Mapa do Espaço Cultura no Beco"
         src={mapEmbedUrl(query)}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

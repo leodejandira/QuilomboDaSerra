@@ -12,7 +12,8 @@ import { Login } from './pages/admin/Login'
 import { PostForm } from './pages/admin/PostForm'
 import { PostsAdmin } from './pages/admin/PostsAdmin'
 import { SettingsForm } from './pages/admin/SettingsForm'
-import { ClassesPage } from './pages/ClassesPage'
+import { AboutPage } from './pages/AboutPage'
+import { ActivitiesPage } from './pages/ActivitiesPage'
 import { EventsPage } from './pages/EventsPage'
 import { GalleryPage } from './pages/GalleryPage'
 import { Home } from './pages/Home'
@@ -29,7 +30,9 @@ export function App() {
             <Route index element={<Home />} />
             <Route path="publicacoes/:slug" element={<PostPage />} />
             <Route path="eventos" element={<EventsPage />} />
-            <Route path="aulas" element={<ClassesPage />} />
+            <Route path="o-espaco" element={<AboutPage />} />
+            <Route path="atividades" element={<ActivitiesPage />} />
+            <Route path="aulas" element={<Navigate to="/atividades" replace />} />
             <Route path="galeria" element={<GalleryPage />} />
             <Route path="inscricao" element={<SignupPage />} />
             <Route path="admin/login" element={<Login />} />

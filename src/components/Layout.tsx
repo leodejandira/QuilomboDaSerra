@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useOutletContext } from 'react-router-dom'
 import { getSettings } from '../api/content'
+import { CNPJ, LEMA, PONTO_DE_CULTURA, RAZAO_SOCIAL } from '../content/institucional'
 import { useAsync } from '../hooks/useAsync'
 import type { SettingsRow } from '../lib/database.types'
 import { fullAddress } from '../lib/social'
@@ -8,8 +9,9 @@ import { SocialLinks } from './SocialLinks'
 
 const NAV = [
   { to: '/', label: 'Início', end: true },
-  { to: '/eventos', label: 'Eventos' },
-  { to: '/aulas', label: 'Aulas' },
+  { to: '/o-espaco', label: 'O Espaço' },
+  { to: '/atividades', label: 'Atividades' },
+  { to: '/eventos', label: 'Agenda' },
   { to: '/galeria', label: 'Galeria' },
 ]
 
@@ -21,24 +23,25 @@ export function Layout() {
   if (settings.error || !settings.data) return <p className="center error">Não foi possível carregar o site.</p>
 
   const s = settings.data
+  const close = () => setOpen(false)
 
   return (
     <div className="app">
       <header className="topbar">
-        <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <img className="brand__logo" src="/logo.png" alt="" width={40} height={40} />
-          {s.group_name}
+        <Link to="/" className="brand" onClick={close}>
+          <img className="brand__logo" src="/logo.svg" alt="" width={46} height={46} />
+          <span>{s.group_name}</span>
         </Link>
         <button className="menu-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
           ☰
         </button>
         <nav className={open ? 'open' : ''}>
           {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setOpen(false)}>
+            <NavLink key={item.to} to={item.to} end={item.end} onClick={close}>
               {item.label}
             </NavLink>
           ))}
-          <Link className="button nav-cta" to="/inscricao" onClick={() => setOpen(false)}>Pré-inscrição</Link>
+          <Link className="button nav-cta" to="/inscricao" onClick={close}>Participe</Link>
         </nav>
       </header>
 
@@ -48,12 +51,23 @@ export function Layout() {
 
       <footer className="footer">
         <div className="container footer__inner">
-          <div>
-            <strong>{s.group_name}</strong>
-            <p className="muted">{fullAddress(s)}</p>
+          <div className="footer__brand">
+            <img src="/logo.svg" alt="" width={72} height={72} />
+            <div>
+              <strong>{s.group_name}</strong>
+              <p className="muted">{LEMA}</p>
+            </div>
           </div>
-          <SocialLinks settings={s} />
-          <Link className="footer__admin" to="/admin">Área do administrador</Link>
+          <div className="footer__info">
+            <p>{fullAddress(s)}</p>
+            {s.email && <p><a href={`mailto:${s.email}`}>{s.email}</a></p>}
+            <SocialLinks settings={s} />
+          </div>
+          <div className="footer__legal">
+            <p>Ponto de Cultura · ID {PONTO_DE_CULTURA.id}</p>
+            <p>{RAZAO_SOCIAL}<br />CNPJ {CNPJ}</p>
+            <Link className="footer__admin" to="/admin">Área do administrador</Link>
+          </div>
         </div>
       </footer>
     </div>

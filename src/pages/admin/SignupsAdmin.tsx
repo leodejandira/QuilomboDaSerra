@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { deleteSignup, listSignups, setSignupContacted, type SignupWithClass } from '../../api/content'
+import { deleteSignup, getSettings, listSignups, setSignupContacted, type SignupWithClass } from '../../api/content'
 import { useAction } from '../../hooks/useAction'
 import { useAsync } from '../../hooks/useAsync'
 import { formatClock, WEEKDAYS } from '../../lib/dates'
@@ -9,16 +9,16 @@ function classLabel(s: SignupWithClass): string {
   return `${WEEKDAYS[s.classes.weekday]}, ${formatClock(s.classes.start_time)} – ${s.classes.title}`
 }
 
-function whatsappLink(s: SignupWithClass): string {
+function whatsappLink(s: SignupWithClass, groupName: string): string {
   const n = s.whatsapp.length <= 11 ? `55${s.whatsapp}` : s.whatsapp
   const who = s.guardian_name ? `${s.guardian_name} (responsável por ${s.name})` : s.name
-  const text = `Olá, ${who}! Aqui é do Quilombo da Serra. Recebemos sua pré-inscrição pelo site 🙌`
+  const text = `Olá, ${who}! Aqui é do ${groupName}. Recebemos sua pré-inscrição pelo site 🙌`
   return `https://wa.me/${n}?text=${encodeURIComponent(text)}`
 }
 
 /** CSV com ";" (abre direto no Excel em português). */
 function downloadCsv(rows: SignupWithClass[]) {
-  const header = ['Data', 'Nome', 'Idade', 'Responsável', 'WhatsApp', 'E-mail', 'Turma', 'Mensagem', 'Contatado']
+  const header = ['Data', 'Nome', 'Idade', 'Responsável', 'WhatsApp', 'E-mail', 'Atividade', 'Mensagem', 'Contatado']
   const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const lines = rows.map((s) =>
     [
@@ -43,6 +43,8 @@ function downloadCsv(rows: SignupWithClass[]) {
 
 export function SignupsAdmin() {
   const signups = useAsync(listSignups)
+  const settings = useAsync(getSettings)
+  const groupName = settings.data?.group_name ?? 'Espaço'
   const { busy, error, run } = useAction()
   const [onlyPending, setOnlyPending] = useState(false)
 
@@ -100,7 +102,7 @@ export function SignupsAdmin() {
               {s.message && <p className="signup__message">“{s.message}”</p>}
             </div>
             <div className="row-actions">
-              <a className="button" href={whatsappLink(s)} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a className="button" href={whatsappLink(s, groupName)} target="_blank" rel="noreferrer">WhatsApp</a>
               <button className="secondary" onClick={() => toggle(s)} disabled={busy}>
                 {s.contacted ? 'Desmarcar' : 'Marcar contatado'}
               </button>

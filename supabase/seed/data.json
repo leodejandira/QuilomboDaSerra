@@ -1,29 +1,84 @@
 {
   "settings": {
-    "group_name": "Quilombo da Serra",
-    "tagline": "Capoeira, cultura e comunidade em Taboão da Serra",
+    "group_name": "Espaço Cultura no Beco",
+    "tagline": "Cultura, formação, convivência e transformação social no Jardim Trianon",
     "address": "Travessa Irati, 175",
-    "address_note": "Jardim Record (em alguns mapas aparece como Jardim Trianon)",
+    "address_note": "Jardim Trianon (comunidade Irati)",
     "city": "Taboão da Serra - SP",
     "cep": "06783-195",
-    "whatsapp": null,
-    "instagram": null,
-    "facebook": null,
-    "youtube": null,
-    "email": null
+    "whatsapp": "11987103293",
+    "instagram": "espacoculturanobeco",
+    "facebook": "https://facebook.com/EspacoCulturalBecoseVielas",
+    "youtube": "espacoculturanobeco",
+    "email": "espacoculturanobeco@gmail.com"
   },
   "classes": [
-    { "weekday": 6, "start_time": "10:00", "end_time": "11:00", "title": "Aula de capoeira", "audience": "" },
-    { "weekday": 6, "start_time": "11:00", "end_time": "12:00", "title": "Aula de capoeira", "audience": "" }
+    { "weekday": 1, "start_time": "17:30", "end_time": "18:30", "title": "Capoeira Angola para crianças", "audience": "Treinel Kathy" },
+    { "weekday": 1, "start_time": "19:00", "end_time": "20:00", "title": "Capoeira Angola", "audience": "Treinel Gordo" },
+    { "weekday": 1, "start_time": "20:00", "end_time": "21:00", "title": "Inglês", "audience": "Kathy" },
+    { "weekday": 2, "start_time": "10:00", "end_time": "11:30", "title": "Karatê", "audience": "Sensei Douglas" },
+    { "weekday": 2, "start_time": "15:00", "end_time": "16:30", "title": "Karatê", "audience": "Sensei Douglas" },
+    { "weekday": 2, "start_time": "18:30", "end_time": "19:10", "title": "Cavaquinho", "audience": "Marcelo" },
+    { "weekday": 2, "start_time": "19:10", "end_time": "20:00", "title": "Violão", "audience": "Marcelo" },
+    { "weekday": 3, "start_time": "19:00", "end_time": "20:30", "title": "Capoeira Angola", "audience": "Treinel Gordo" },
+    { "weekday": 4, "start_time": "10:00", "end_time": "11:30", "title": "Karatê", "audience": "Sensei Douglas" },
+    { "weekday": 4, "start_time": "15:00", "end_time": "16:30", "title": "Karatê", "audience": "Sensei Douglas" },
+    { "weekday": 6, "start_time": "10:00", "end_time": "11:00", "title": "Apoio pedagógico", "audience": "Viviane" },
+    { "weekday": 6, "start_time": "11:00", "end_time": "12:00", "title": "Inglês", "audience": "Kathy · quinzenal" },
+    { "weekday": 6, "start_time": "11:00", "end_time": "12:00", "title": "Oficina de artes", "audience": "Tico · quinzenal" },
+    { "weekday": 6, "start_time": "11:00", "end_time": "12:00", "title": "Muay Thai", "audience": "Henrique Panda · quinzenal" },
+    { "weekday": 6, "start_time": "13:00", "end_time": "15:00", "title": "Teatro", "audience": "Domingos" },
+    { "weekday": 6, "start_time": "15:00", "end_time": "16:00", "title": "Percussão", "audience": "Contramestre Cunhadinho" },
+    { "weekday": 0, "start_time": "10:00", "end_time": "11:00", "title": "Meditação", "audience": "Fernando · quinzenal" }
   ],
   "events": [
     {
-      "title": "Roda aberta (exemplo)",
-      "description": "Evento de exemplo: edite ou exclua no painel. Roda aberta para alunos, visitantes e a comunidade.",
+      "title": "Páscoa no Beco",
+      "description": "Distribuição de ovos de Páscoa e muita festa para as crianças da comunidade.",
+      "starts_at": "2026-04-04T10:00:00-03:00",
+      "ends_at": "2026-04-04T13:00:00-03:00",
+      "location_name": "Espaço Cultura no Beco",
+      "address": "Travessa Irati, 175 - Jardim Trianon, Taboão da Serra - SP"
+    },
+    {
+      "title": "Formação sobre o ECA com a Fundação Abrinq",
+      "description": "Oficina gratuita sobre o Estatuto da Criança e do Adolescente nas práticas esportivas, com a Fundação Abrinq e o coletivo Macaco Vive.",
+      "starts_at": "2026-08-01T10:00:00-03:00",
+      "ends_at": "2026-08-01T14:00:00-03:00",
+      "location_name": "Espaço Cultura no Beco",
+      "address": "Travessa Irati, 175 - Jardim Trianon, Taboão da Serra - SP"
+    },
+    {
+      "title": "Festa do Dia das Crianças",
+      "description": "A festa que deu origem a tudo, feita com doações e muitos voluntários.",
+      "starts_at": "2026-10-11T10:00:00-03:00",
+      "ends_at": null,
+      "location_name": "Espaço Cultura no Beco",
+      "address": "Travessa Irati, 175 - Jardim Trianon, Taboão da Serra - SP"
+    },
+    {
+      "title": "Roda de Capoeira Angola das crianças",
+      "description": "Roda com a turma infantil, o Treinel Gordo e a Treinel Kathy, seguida de café da manhã com apoio da Fundação Abrinq.",
+      "starts_at": "2026-11-07T10:00:00-03:00",
+      "ends_at": null,
+      "location_name": "Espaço Cultura no Beco",
+      "address": "Travessa Irati, 175 - Jardim Trianon, Taboão da Serra - SP"
+    },
+    {
+      "title": "5º Natal Solidário: entrega dos presentes",
+      "description": "Entrega dos kits às crianças apadrinhadas (roupa, calçado e brinquedo). Para apadrinhar, as doações vão até 15/12, pelo WhatsApp (11) 98710-3293, com a Clau. Horário a confirmar.",
       "starts_at": "2026-12-19T10:00:00-03:00",
-      "ends_at": "2026-12-19T12:00:00-03:00",
-      "location_name": "Sede do Quilombo da Serra",
-      "address": "Travessa Irati, 175 - Jardim Record, Taboão da Serra - SP"
+      "ends_at": null,
+      "location_name": "Espaço Cultura no Beco",
+      "address": "Travessa Irati, 175 - Jardim Trianon, Taboão da Serra - SP"
+    },
+    {
+      "title": "2º Angola no Beco: 15 anos",
+      "description": "Festa de Capoeira Angola celebrando os 15 anos do Espaço Cultura no Beco e os 15 anos de capoeira na Irati. Horário a confirmar.",
+      "starts_at": "2027-01-16T10:00:00-03:00",
+      "ends_at": null,
+      "location_name": "Espaço Cultura no Beco",
+      "address": "Travessa Irati, 175 - Jardim Trianon, Taboão da Serra - SP"
     }
   ]
 }

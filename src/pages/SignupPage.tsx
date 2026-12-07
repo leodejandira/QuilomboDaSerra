@@ -47,7 +47,7 @@ export function SignupPage() {
         <p>O {settings.group_name} vai entrar em contato pelo WhatsApp informado.</p>
         <div className="hero__actions" style={{ justifyContent: 'center' }}>
           {whatsapp && <a className="button" href={whatsapp.href} target="_blank" rel="noreferrer">Falar agora no WhatsApp</a>}
-          <Link className="button secondary" to="/aulas">Ver horários</Link>
+          <Link className="button secondary" to="/atividades">Ver atividades</Link>
         </div>
       </section>
     )
@@ -57,7 +57,7 @@ export function SignupPage() {
     <section className="container section">
       <form className="card form" onSubmit={onSubmit}>
         <h1>Pré-inscrição</h1>
-        <p className="muted">Preencha e a gente te chama para uma aula experimental. Não precisa de experiência!</p>
+        <p className="muted">Preencha e a gente entra em contato. As atividades são gratuitas e não precisa de experiência!</p>
 
         <label>
           Nome completo
@@ -85,7 +85,7 @@ export function SignupPage() {
           <input name="email" type="email" autoComplete="email" maxLength={200} />
         </label>
         <label>
-          Turma de interesse
+          Atividade de interesse
           <select name="class_id" defaultValue="">
             <option value="">Ainda não sei</option>
             {classes.data?.map((c) => (
@@ -106,7 +106,7 @@ export function SignupPage() {
 
         <label className="check">
           <input type="checkbox" name="consent" required />
-          Autorizo o {settings.group_name} a usar estes dados para entrar em contato sobre as aulas.
+          Autorizo o {settings.group_name} a usar estes dados para entrar em contato sobre as atividades.
         </label>
 
         {error && <p className="error">{error}</p>}

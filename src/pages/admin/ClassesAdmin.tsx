@@ -10,7 +10,7 @@ function readClass(form: FormData) {
     weekday: Number(form.get('weekday')),
     start_time: String(form.get('start_time')),
     end_time: String(form.get('end_time')),
-    title: String(form.get('title')).trim() || 'Aula de capoeira',
+    title: String(form.get('title')).trim() || 'Atividade',
     audience: String(form.get('audience')).trim(),
   }
 }
@@ -23,8 +23,8 @@ function ClassFields({ value }: { value?: ClassRow }) {
       </select>
       <input name="start_time" type="time" defaultValue={value?.start_time.slice(0, 5) ?? '10:00'} required aria-label="Início" />
       <input name="end_time" type="time" defaultValue={value?.end_time.slice(0, 5) ?? '11:00'} required aria-label="Fim" />
-      <input name="title" defaultValue={value?.title ?? 'Aula de capoeira'} aria-label="Nome" />
-      <input name="audience" defaultValue={value?.audience} placeholder="Público (ex.: infantil)" aria-label="Público" />
+      <input name="title" defaultValue={value?.title ?? ''} placeholder="Atividade (ex.: Capoeira Angola)" aria-label="Atividade" />
+      <input name="audience" defaultValue={value?.audience} placeholder="Público / professor(a)" aria-label="Público" />
     </>
   )
 }
@@ -44,7 +44,7 @@ export function ClassesAdmin() {
   }
 
   function onDelete(c: ClassRow) {
-    if (!window.confirm(`Excluir a aula de ${WEEKDAYS[c.weekday]} às ${c.start_time.slice(0, 5)}?`)) return
+    if (!window.confirm(`Excluir a atividade de ${WEEKDAYS[c.weekday]} às ${c.start_time.slice(0, 5)}?`)) return
     void run(async () => {
       await deleteClass(c.id)
       await classes.reload()
@@ -56,7 +56,8 @@ export function ClassesAdmin() {
 
   return (
     <>
-      <h1>Horários das aulas</h1>
+      <h1>Atividades e horários</h1>
+      <p className="muted">Cada linha é uma atividade semanal: aparece em Atividades, na página inicial e na pré-inscrição.</p>
       {error && <p className="error">{error}</p>}
 
       <div className="card">
