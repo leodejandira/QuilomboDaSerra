@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { createSignup, listClasses } from '../api/content'
-import { useSettings } from '../components/Layout'
 import { useAction } from '../hooks/useAction'
 import { useAsync } from '../hooks/useAsync'
 import { formatClock, WEEKDAYS } from '../lib/dates'
+import { useSettings } from '../lib/site'
 import { socialLinks } from '../lib/social'
 
 export function SignupPage() {

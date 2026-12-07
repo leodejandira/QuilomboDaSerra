@@ -2,13 +2,14 @@
 //
 //   SEED_ADMIN_EMAIL=... SEED_ADMIN_PASSWORD=... node --env-file=.env scripts/seed.mjs [--reset]
 //
-// --reset apaga publicações, atividades, eventos e fotos (e seus arquivos) antes de carregar.
+// --reset apaga publicações, atividades, eventos, fotos e listas institucionais (e seus arquivos) antes de carregar.
 // Pré-inscrições nunca são apagadas.
 import { createClient } from '@supabase/supabase-js'
 import { readFile, readdir } from 'node:fs/promises'
 
 const seedDir = new URL('../supabase/seed/', import.meta.url)
 const BUCKET = 'media'
+const OG_IMAGE_PATH = 'site/og-image'
 const RESET = process.argv.includes('--reset')
 const { VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD } = process.env
 
@@ -45,7 +46,7 @@ async function reset() {
   const photos = must(await supabase.from('photos').select('id, path'))
   const files = [...posts.map((p) => p.cover_path), ...photos.map((p) => p.path)].filter(Boolean)
   if (files.length) must(await supabase.storage.from(BUCKET).remove(files))
-  for (const table of ['posts', 'photos', 'events', 'classes']) {
+  for (const table of ['posts', 'photos', 'events', 'classes', 'institutional_items']) {
     must(await supabase.from(table).delete().not('id', 'is', null))
   }
   console.log(`✓ conteúdo anterior removido (${files.length} arquivos)`)
@@ -55,8 +56,18 @@ must(await supabase.auth.signInWithPassword({ email: SEED_ADMIN_EMAIL, password:
 if (RESET) await reset()
 
 const data = JSON.parse(await read('data.json'))
-must(await supabase.from('settings').upsert({ id: 1, ...data.settings }))
-console.log('✓ informações do Espaço')
+const institutional = JSON.parse(await read('institutional.json'))
+must(await supabase.from('settings').upsert({ id: 1, ...data.settings, ...institutional.settings }))
+console.log('✓ informações e textos institucionais')
+
+if (!must(await supabase.from('institutional_items').select('id').limit(1)).length) {
+  must(await supabase.from('institutional_items').insert(institutional.items))
+  console.log(`✓ ${institutional.items.length} itens institucionais`)
+}
+
+// Prévia de links: caminho fixo, referenciado no index.html.
+must(await supabase.storage.from(BUCKET).upload(OG_IMAGE_PATH, await read('site/og-image.jpg'), { contentType: 'image/jpeg', upsert: true }))
+console.log('✓ imagem de prévia de links')
 
 const postFiles = (await readdir(new URL('posts/', seedDir))).filter((f) => f.endsWith('.md')).sort()
 for (const [position, file] of postFiles.entries()) {

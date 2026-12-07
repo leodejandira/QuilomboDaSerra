@@ -42,7 +42,7 @@ export function SettingsForm() {
 
   return (
     <form className="card form" onSubmit={onSubmit}>
-      <h1>Informações e redes sociais</h1>
+      <h1>Contato e redes sociais</h1>
 
       <fieldset>
         <legend>Grupo</legend>

@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom'
-import { CRONOLOGIA, EIXOS, IMPACTO, ODS, PARCEIROS, PONTO_DE_CULTURA } from '../content/institucional'
+import { SDGS } from '../lib/sdg'
+import { useItems, useSettings } from '../lib/site'
 
 export function ImpactNumbers() {
+  const items = useItems('impact')
   return (
     <ul className="impact">
-      {IMPACTO.map((item) => (
-        <li key={item.rotulo}>
-          <strong>{item.numero}</strong>
-          <span>{item.rotulo}</span>
+      {items.map((item) => (
+        <li key={item.id}>
+          <strong>{item.title}</strong>
+          <span>{item.body}</span>
         </li>
       ))}
     </ul>
@@ -15,48 +17,64 @@ export function ImpactNumbers() {
 }
 
 export function Axes() {
+  const items = useItems('axis')
   return (
     <div className="axes">
-      {EIXOS.map((eixo, i) => (
-        <Link key={eixo.slug} to={`/publicacoes/${eixo.slug}`} className="axis">
-          <span className="axis__n">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{eixo.titulo}</h3>
-          <p>{eixo.texto}</p>
-          <span className="axis__more">Saiba mais →</span>
-        </Link>
-      ))}
+      {items.map((axis, i) => {
+        const content = (
+          <>
+            <span className="axis__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{axis.title}</h3>
+            <p>{axis.body}</p>
+            {axis.link && <span className="axis__more">Saiba mais →</span>}
+          </>
+        )
+        return axis.link ? (
+          <Link key={axis.id} to={`/publicacoes/${axis.link}`} className="axis">{content}</Link>
+        ) : (
+          <div key={axis.id} className="axis">{content}</div>
+        )
+      })}
     </div>
   )
 }
 
 export function CultureSeal() {
+  const s = useSettings()
+  if (!s.culture_point_text) return null
   return (
     <div className="seal">
       <p className="eyebrow">Certificação</p>
       <h3>Ponto de Cultura</h3>
-      <p>{PONTO_DE_CULTURA.texto}</p>
-      <p className="muted small">
-        ID {PONTO_DE_CULTURA.id} · certificado em {PONTO_DE_CULTURA.certificacao}
-      </p>
+      <p>{s.culture_point_text}</p>
+      {(s.culture_point_id || s.culture_point_date) && (
+        <p className="muted small">
+          {s.culture_point_id && <>ID {s.culture_point_id}</>}
+          {s.culture_point_id && s.culture_point_date && ' · '}
+          {s.culture_point_date && <>certificado em {s.culture_point_date}</>}
+        </p>
+      )}
     </div>
   )
 }
 
 export function Partners() {
+  const items = useItems('partner')
   return (
     <ul className="partners">
-      {PARCEIROS.map((p) => <li key={p}>{p}</li>)}
+      {items.map((p) => <li key={p.id}>{p.title}</li>)}
     </ul>
   )
 }
 
 export function SdgList() {
+  const s = useSettings()
   return (
     <ul className="sdg">
-      {ODS.map((o) => (
-        <li key={o.n} style={{ background: o.cor }}>
-          <strong>{o.n}</strong>
-          <span>{o.nome}</span>
+      {[...s.sdgs].sort((a, b) => a - b).map((n) => (
+        <li key={n} style={{ background: SDGS[n].cor }}>
+          <strong>{n}</strong>
+          <span>{SDGS[n].nome}</span>
         </li>
       ))}
     </ul>
@@ -64,14 +82,29 @@ export function SdgList() {
 }
 
 export function Timeline() {
+  const items = useItems('timeline')
   return (
     <ol className="timeline">
-      {CRONOLOGIA.map((item) => (
-        <li key={item.data + item.texto} className={item.destaque ? 'highlight' : undefined}>
-          <span className="timeline__date">{item.data}</span>
-          <p>{item.texto}</p>
+      {items.map((item) => (
+        <li key={item.id} className={item.highlight ? 'highlight' : undefined}>
+          <span className="timeline__date">{item.title}</span>
+          <p>{item.body}</p>
         </li>
       ))}
     </ol>
+  )
+}
+
+export function Values() {
+  const items = useItems('value')
+  return (
+    <ul className="values">
+      {items.map((v) => (
+        <li key={v.id}>
+          <h3>{v.title}</h3>
+          <p>{v.body}</p>
+        </li>
+      ))}
+    </ul>
   )
 }

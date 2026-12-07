@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { SUBTITULO } from '../content/institucional'
 import type { PhotoRow, SettingsRow } from '../lib/database.types'
+import { facadeUrl } from '../lib/site'
 import { mediaUrl } from '../lib/supabase'
 import { SocialLinks } from './SocialLinks'
 
 const INTERVAL_MS = 6000
-/** Foto da fachada (portfólio), usada enquanto não houver fotos cadastradas. */
-const FALLBACK = { id: 'fachada', src: '/img/fachada.webp', caption: 'Fachada do Espaço Cultura no Beco' }
 
 /** Fotos do Espaço em destaque, com a apresentação por cima. */
 export function Hero({ settings, photos }: { settings: SettingsRow; photos: PhotoRow[] }) {
   const slides = photos.length
     ? photos.map((p) => ({ id: p.id, src: mediaUrl(p.path), caption: p.caption }))
-    : [FALLBACK]
+    : [{ id: 'fachada', src: facadeUrl(settings), caption: `Fachada do ${settings.group_name}` }]
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
@@ -39,7 +37,7 @@ export function Hero({ settings, photos }: { settings: SettingsRow; photos: Phot
       <div className="container hero__content">
         <p className="eyebrow">Jardim Trianon · Taboão da Serra · desde 2000</p>
         <h1>{settings.group_name}</h1>
-        <p className="hero__tagline">{settings.tagline || SUBTITULO}</p>
+        <p className="hero__tagline">{settings.tagline}</p>
         <div className="hero__actions">
           <Link className="button" to="/inscricao">Quero participar</Link>
           <Link className="button secondary" to="/atividades">Ver atividades</Link>

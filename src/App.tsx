@@ -8,6 +8,7 @@ import { PhotosAdmin } from './pages/admin/PhotosAdmin'
 import { SignupsAdmin } from './pages/admin/SignupsAdmin'
 import { EventForm } from './pages/admin/EventForm'
 import { EventsAdmin } from './pages/admin/EventsAdmin'
+import { InstitutionalAdmin } from './pages/admin/InstitutionalAdmin'
 import { Login } from './pages/admin/Login'
 import { PostForm } from './pages/admin/PostForm'
 import { PostsAdmin } from './pages/admin/PostsAdmin'
@@ -50,6 +51,7 @@ export function App() {
             <Route path="eventos/:id" element={<EventForm />} />
             <Route path="aulas" element={<ClassesAdmin />} />
             <Route path="inscricoes" element={<SignupsAdmin />} />
+            <Route path="institucional" element={<InstitutionalAdmin />} />
             <Route path="informacoes" element={<SettingsForm />} />
           </Route>
         </Routes>

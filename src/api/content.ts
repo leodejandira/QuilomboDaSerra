@@ -1,6 +1,8 @@
 import type {
   ClassRow,
   Database,
+  ItemKind,
+  ItemRow,
   EventRow,
   PhotoRow,
   PostRow,
@@ -19,8 +21,9 @@ export async function getSettings(): Promise<SettingsRow> {
   return unwrap(await supabase.from('settings').select().eq('id', 1).single())
 }
 
-export async function saveSettings(input: Omit<SettingsRow, 'id'>): Promise<SettingsRow> {
-  return unwrap(await supabase.from('settings').upsert({ id: 1, ...input }).select().single())
+/** Atualiza só os campos enviados (a linha única já existe). */
+export async function saveSettings(input: Partial<Omit<SettingsRow, 'id'>>): Promise<SettingsRow> {
+  return unwrap(await supabase.from('settings').update(input).eq('id', 1).select().single())
 }
 
 // --- publicações ---
@@ -147,4 +150,42 @@ export async function setSignupContacted(id: string, contacted: boolean): Promis
 
 export async function deleteSignup(id: string): Promise<void> {
   unwrap(await supabase.from('signups').delete().eq('id', id))
+}
+
+// --- conteúdo institucional ---
+
+export async function listItems(kind?: ItemKind): Promise<ItemRow[]> {
+  const query = supabase.from('institutional_items').select().order('kind').order('position')
+  return unwrap(await (kind ? query.eq('kind', kind) : query))
+}
+
+export async function saveItem(input: Omit<ItemRow, 'id'>, id?: string): Promise<ItemRow> {
+  const query = id
+    ? supabase.from('institutional_items').update(input).eq('id', id)
+    : supabase.from('institutional_items').insert(input)
+  return unwrap(await query.select().single())
+}
+
+export async function deleteItem(id: string): Promise<void> {
+  unwrap(await supabase.from('institutional_items').delete().eq('id', id))
+}
+
+/** Prévia de links: caminho fixo usado no index.html. */
+export const OG_IMAGE_PATH = 'site/og-image'
+
+export async function replaceOgImage(file: File): Promise<void> {
+  unwrap(await supabase.storage.from(MEDIA_BUCKET).upload(OG_IMAGE_PATH, file, { contentType: file.type, upsert: true }))
+}
+
+/** Logo ou fachada: arquivo novo a cada envio (evita cache antigo) e remove o anterior. */
+export async function replaceSiteImage(field: 'logo_path' | 'facade_path', file: File | null, previous: string | null) {
+  let path: string | null = null
+  if (file) {
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
+    path = `site/${field.replace('_path', '')}-${crypto.randomUUID()}.${ext}`
+    unwrap(await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: file.type }))
+  }
+  const patch: Partial<SettingsRow> = field === 'logo_path' ? { logo_path: path } : { facade_path: path }
+  unwrap(await supabase.from('settings').update(patch).eq('id', 1))
+  if (previous) await removeMedia(previous)
 }

@@ -7,7 +7,8 @@ const TABS = [
   { to: '/admin/eventos', label: 'Eventos' },
   { to: '/admin/aulas', label: 'Atividades' },
   { to: '/admin/inscricoes', label: 'Inscrições' },
-  { to: '/admin/informacoes', label: 'Informações e redes' },
+  { to: '/admin/institucional', label: 'Institucional' },
+  { to: '/admin/informacoes', label: 'Contato e redes' },
 ]
 
 export function AdminLayout() {

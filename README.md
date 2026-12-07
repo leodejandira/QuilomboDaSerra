@@ -30,9 +30,21 @@ Custo: **zero**.
 
 ## Onde fica cada conteúdo
 
-- **Editável no painel** (banco de dados): publicações, fotos, eventos, atividades e horários, pré-inscrições, endereço e redes sociais.
-- **No código** (`src/content/institucional.ts`): missão, visão, valores, números de impacto, eixos, parceiros, ODS, linha do tempo e dados do Ponto de Cultura. São textos do Portfólio Institucional que mudam pouco.
-- **Conteúdo inicial** (`supabase/seed/`): textos das publicações (`posts/*.md`), capas, fotos, atividades e eventos (`data.json`).
+Tudo é editável no painel (`/admin`):
+
+| Aba             | O que edita                                                                                       |
+|-----------------|---------------------------------------------------------------------------------------------------|
+| Publicações     | textos, capas, ordem, rascunho                                                                    |
+| Fotos           | carrossel do topo e galeria                                                                       |
+| Eventos         | agenda                                                                                            |
+| Atividades      | grade semanal (dia, horário, professor)                                                           |
+| Inscrições      | pré-inscrições recebidas, planilha CSV                                                            |
+| Institucional   | missão, visão, história, lema, razão social, CNPJ, Ponto de Cultura, logo, fachada, imagem de prévia de links, números de impacto, valores, eixos, lista de atividades, parceiros, linha do tempo e ODS |
+| Contato e redes | nome, frase, endereço, WhatsApp, Instagram, Facebook, YouTube, e-mail                              |
+
+Ficam no código só os nomes e as cores oficiais dos 17 ODS (`src/lib/sdg.ts`), os títulos das seções e o ícone da aba do navegador (`public/favicon.png`).
+
+O **conteúdo inicial** está em `supabase/seed/`: publicações (`posts/*.md`), capas, fotos, atividades e eventos (`data.json`), institucional (`institutional.json`) e a imagem de prévia (`site/og-image.jpg`).
 
 As **5 primeiras fotos** da aba Fotos passam no topo da página inicial, então deixe as horizontais no começo. Sem fotos, o topo mostra a fachada.
 
@@ -85,12 +97,12 @@ Sem Docker: `npm install && npm run dev` (http://localhost:5173).
    ```bash
    SEED_ADMIN_EMAIL=seu@email.com SEED_ADMIN_PASSWORD=... node --env-file=.env scripts/seed.mjs
    ```
-   `--reset` apaga publicações, fotos, eventos e atividades antes de carregar. Pré-inscrições nunca são apagadas.
+   `--reset` apaga publicações, fotos, eventos, atividades e listas institucionais antes de carregar. Pré-inscrições nunca são apagadas.
 4. Recomendado: desligue **Allow new users to sign up** em Authentication, porque só o admin faz login.
 
 ## Deploy no Render
 
-O serviço usa o `render.yaml` (Docker, plano Free) e publica sozinho a cada commit na `main`. Variáveis: `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, repassadas ao Docker como *build args*. O Nginx escuta na porta `PORT` do Render e preenche o endereço absoluto da prévia de links (`__ORIGIN__` no `index.html`).
+O serviço usa o `render.yaml` (Docker, plano Free) e publica sozinho a cada commit na `main`. Variáveis: `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, repassadas ao Docker como *build args*. O Nginx escuta na porta `PORT` do Render e preenche o endereço do site (`__ORIGIN__` no `index.html`). A imagem de prévia fica no Supabase, em `media/site/og-image`, e é trocada pela aba Institucional. O endereço dela é montado no build a partir de `VITE_SUPABASE_URL`.
 
 **Supabase sem pausa:** o workflow `.github/workflows/keepalive.yml` consulta o banco a cada 3 dias. Precisa dos secrets `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`.
 

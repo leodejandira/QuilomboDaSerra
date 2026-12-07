@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet, useOutletContext } from 'react-router-dom'
-import { getSettings } from '../api/content'
-import { CNPJ, LEMA, PONTO_DE_CULTURA, RAZAO_SOCIAL } from '../content/institucional'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { getSettings, listItems } from '../api/content'
 import { useAsync } from '../hooks/useAsync'
-import type { SettingsRow } from '../lib/database.types'
+import type { SiteData } from '../lib/site'
+import { logoUrl } from '../lib/site'
 import { fullAddress } from '../lib/social'
 import { SocialLinks } from './SocialLinks'
 
@@ -15,21 +15,27 @@ const NAV = [
   { to: '/galeria', label: 'Galeria' },
 ]
 
+async function loadSite(): Promise<SiteData> {
+  const [settings, items] = await Promise.all([getSettings(), listItems()])
+  return { settings, items }
+}
+
 export function Layout() {
-  const settings = useAsync(getSettings)
+  const site = useAsync(loadSite)
   const [open, setOpen] = useState(false)
 
-  if (settings.loading) return <p className="center muted">Carregando…</p>
-  if (settings.error || !settings.data) return <p className="center error">Não foi possível carregar o site.</p>
+  if (site.loading) return <p className="center muted">Carregando…</p>
+  if (site.error || !site.data) return <p className="center error">Não foi possível carregar o site.</p>
 
-  const s = settings.data
+  const s = site.data.settings
+  const logo = logoUrl(s)
   const close = () => setOpen(false)
 
   return (
     <div className="app">
       <header className="topbar">
         <Link to="/" className="brand" onClick={close}>
-          <img className="brand__logo" src="/logo.svg" alt="" width={46} height={46} />
+          <img className="brand__logo" src={logo} alt="" width={46} height={46} />
           <span>{s.group_name}</span>
         </Link>
         <button className="menu-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
@@ -46,16 +52,16 @@ export function Layout() {
       </header>
 
       <main>
-        <Outlet context={s} />
+        <Outlet context={site.data} />
       </main>
 
       <footer className="footer">
         <div className="container footer__inner">
           <div className="footer__brand">
-            <img src="/logo.svg" alt="" width={72} height={72} />
+            <img src={logo} alt="" width={72} height={72} />
             <div>
               <strong>{s.group_name}</strong>
-              <p className="muted">{LEMA}</p>
+              {s.motto && <p className="muted">{s.motto}</p>}
             </div>
           </div>
           <div className="footer__info">
@@ -64,16 +70,17 @@ export function Layout() {
             <SocialLinks settings={s} />
           </div>
           <div className="footer__legal">
-            <p>Ponto de Cultura · ID {PONTO_DE_CULTURA.id}</p>
-            <p>{RAZAO_SOCIAL}<br />CNPJ {CNPJ}</p>
+            {s.culture_point_id && <p>Ponto de Cultura · ID {s.culture_point_id}</p>}
+            {(s.legal_name || s.cnpj) && (
+              <p>
+                {s.legal_name}
+                {s.cnpj && <><br />CNPJ {s.cnpj}</>}
+              </p>
+            )}
             <Link className="footer__admin" to="/admin">Área do administrador</Link>
           </div>
         </div>
       </footer>
     </div>
   )
-}
-
-export function useSettings(): SettingsRow {
-  return useOutletContext<SettingsRow>()
 }

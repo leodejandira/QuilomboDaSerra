@@ -4,11 +4,10 @@ import { ClassSchedule } from '../components/ClassSchedule'
 import { EventItem } from '../components/EventItem'
 import { Hero } from '../components/Hero'
 import { Axes, CultureSeal, ImpactNumbers, Partners, SdgList } from '../components/Institutional'
-import { useSettings } from '../components/Layout'
 import { Location } from '../components/Location'
 import { PostCarousel } from '../components/PostCarousel'
-import { MISSAO } from '../content/institucional'
 import { useAsync } from '../hooks/useAsync'
+import { useSettings } from '../lib/site'
 
 /** Quantas fotos (as primeiras da aba Fotos) passam no topo. */
 const HERO_PHOTOS = 5
@@ -36,7 +35,7 @@ export function Home() {
           <h2>Cultura que nasce no beco e transforma territórios</h2>
         </div>
         <div>
-          <p className="lead">{MISSAO}</p>
+          <p className="lead">{settings.mission}</p>
           <Link to="/o-espaco">Conheça nossa história →</Link>
         </div>
       </section>

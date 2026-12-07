@@ -1,0 +1,571 @@
+{
+  "settings": {
+    "about_intro": "Um encontro de amigos em prol da comunidade do Jardim Trianon, em Taboão da Serra. Desde 2000, nascido do sonho e da promessa da Dona Rosa.",
+    "mission": "Promover e valorizar a diversidade cultural, proporcionando acesso igualitário, inclusivo e transformador às expressões artísticas e manifestações culturais. Buscamos fortalecer a identidade cultural da comunidade, estimulando a criatividade, o diálogo intercultural e a coesão social.",
+    "vision": "Uma sociedade onde a cultura seja reconhecida como elemento essencial para o desenvolvimento humano e o progresso social, em que todas as comunidades tenham acesso e participação ativa na cena cultural, valorizando e transmitindo seus patrimônios às gerações futuras.",
+    "history": "Tudo começou em **2000**, com a **Dona Rosa**, mulher negra, periférica e liderança da comunidade. Após ter seu pedido religioso atendido, ela cumpriu a promessa de realizar, todos os anos de sua vida, festas para as crianças da comunidade, com bolos, doces, brinquedos e muito lazer. Tudo organizado e produzido pelos próprios moradores. O gesto ganhou força e chegou à proporção que tem hoje.\n\nA sede fica na Travessa Irati, na favela Irati, bairro do Trianon: um território com baixa infraestrutura habitacional e muitas famílias em situação de exclusão social. Nesse cenário, o Espaço desenvolve atividades para toda a população, para potencializar a qualidade de vida e promover a cidadania.\n\nHoje o Espaço é referência em Taboão da Serra como lugar de cultura, formação e lazer, unindo a Capoeira Angola e suas vertentes à permacultura periférica para fortalecer as culturas das periferias.",
+    "motto": "Cultura é encontro, pertencimento e transformação.",
+    "legal_name": "Associação Cultural Becos e Vielas",
+    "cnpj": "30.060.223/0001-05",
+    "culture_point_text": "Certificado pelo Ministério da Cultura como Ponto de Cultura, conforme a Política Nacional Cultura Viva (Lei nº 13.018/2014).",
+    "culture_point_id": "272411",
+    "culture_point_date": "25/06/2024",
+    "sdgs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      16,
+      17
+    ]
+  },
+  "items": [
+    {
+      "kind": "value",
+      "title": "Diversidade",
+      "body": "Valorizamos e respeitamos a multiplicidade de expressões culturais, fundamentais na construção da identidade.",
+      "link": "",
+      "highlight": false,
+      "position": 0
+    },
+    {
+      "kind": "value",
+      "title": "Inclusão",
+      "body": "Acesso igualitário às oportunidades culturais, independentemente de origem, idade, gênero ou condição social.",
+      "link": "",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "value",
+      "title": "Criatividade",
+      "body": "Estimulamos a liberdade criativa, a inovação e a experimentação.",
+      "link": "",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "value",
+      "title": "Colaboração",
+      "body": "Parcerias e envolvimento da comunidade na criação cultural, com cocriação e troca de saberes.",
+      "link": "",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "impact",
+      "title": "2000",
+      "body": "ano em que tudo começou, com a Dona Rosa",
+      "link": "",
+      "highlight": false,
+      "position": 0
+    },
+    {
+      "kind": "impact",
+      "title": "300",
+      "body": "famílias atendidas",
+      "link": "",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "impact",
+      "title": "1.500",
+      "body": "pessoas participam dos eventos",
+      "link": "",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "impact",
+      "title": "+2.000",
+      "body": "pessoas já beneficiadas",
+      "link": "",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "axis",
+      "title": "Capoeira Angola e culturas afro-brasileiras",
+      "body": "O carro-chefe do Espaço, com o Grupo de Capoeira Angola Irmãos Guerreiros. Samba de roda, maculelê, dança afro e percussão.",
+      "link": "capoeira-angola",
+      "highlight": false,
+      "position": 0
+    },
+    {
+      "kind": "axis",
+      "title": "Formação, artes e convivência",
+      "body": "Karatê, kickbox, dança afro, teatro, cavaquinho e violão, meditação, percussão, inglês, apoio pedagógico e artes.",
+      "link": "formacao-artes-e-convivencia",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "axis",
+      "title": "Programas e ações culturais",
+      "body": "Sarau no Beco, Samba no Beco, o projeto itinerante Cultura nos Becos e as rodas de conversa das mulheres da Travessa Irati.",
+      "link": "rodas-de-conversa-das-mulheres",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "axis",
+      "title": "Horta e saberes da comunidade",
+      "body": "Horta Popular Comunidade Irati e oficinas de bioconstrução, tie-dye ecológico, xaropes caseiros e tintas naturais.",
+      "link": "horta-popular-comunidade-irati",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "axis",
+      "title": "Ações solidárias",
+      "body": "Páscoa Feliz, Festa das Crianças, Natal Feliz, marmitas, cestas básicas e itens essenciais para a comunidade.",
+      "link": "acoes-solidarias",
+      "highlight": false,
+      "position": 4
+    },
+    {
+      "kind": "activity",
+      "title": "Capoeira Angola",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 0
+    },
+    {
+      "kind": "activity",
+      "title": "Capoeira Angola para crianças",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "activity",
+      "title": "Samba de roda",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "activity",
+      "title": "Maculelê",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "activity",
+      "title": "Dança afro",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 4
+    },
+    {
+      "kind": "activity",
+      "title": "Percussão",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 5
+    },
+    {
+      "kind": "activity",
+      "title": "Karatê",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 6
+    },
+    {
+      "kind": "activity",
+      "title": "Muay Thai",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 7
+    },
+    {
+      "kind": "activity",
+      "title": "Kickbox",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 8
+    },
+    {
+      "kind": "activity",
+      "title": "Teatro",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 9
+    },
+    {
+      "kind": "activity",
+      "title": "Cavaquinho",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 10
+    },
+    {
+      "kind": "activity",
+      "title": "Violão",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 11
+    },
+    {
+      "kind": "activity",
+      "title": "Meditação",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 12
+    },
+    {
+      "kind": "activity",
+      "title": "Inglês",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 13
+    },
+    {
+      "kind": "activity",
+      "title": "Apoio pedagógico",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 14
+    },
+    {
+      "kind": "activity",
+      "title": "Oficina de artes",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 15
+    },
+    {
+      "kind": "activity",
+      "title": "Rodas de conversa",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 16
+    },
+    {
+      "kind": "partner",
+      "title": "Fundação Abrinq",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 0
+    },
+    {
+      "kind": "partner",
+      "title": "Agência Solano Trindade",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "partner",
+      "title": "ESPM Social",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "partner",
+      "title": "Secretaria de Saúde de Taboão da Serra",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "partner",
+      "title": "Rede Interação",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 4
+    },
+    {
+      "kind": "partner",
+      "title": "Cities Alliance",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 5
+    },
+    {
+      "kind": "partner",
+      "title": "Grupo Eparreh",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 6
+    },
+    {
+      "kind": "partner",
+      "title": "Tertolino Karatê",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 7
+    },
+    {
+      "kind": "partner",
+      "title": "ONG Ajudar Faz Bem",
+      "body": "",
+      "link": "",
+      "highlight": false,
+      "position": 8
+    },
+    {
+      "kind": "timeline",
+      "title": "2000",
+      "body": "Dona Rosa inicia as festas anuais do Dia das Crianças na favela Irati.",
+      "link": "",
+      "highlight": true,
+      "position": 0
+    },
+    {
+      "kind": "timeline",
+      "title": "2004",
+      "body": "Começa o trabalho social e cultural organizado na comunidade.",
+      "link": "",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "timeline",
+      "title": "01/2012",
+      "body": "Fundação do Espaço Cultural Becos e Vielas, na garagem da Travessa Irati, 47.",
+      "link": "",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "timeline",
+      "title": "08/2017",
+      "body": "Fundação da ONG Espaço Cultural Becos e Vielas.",
+      "link": "",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "timeline",
+      "title": "11/2018",
+      "body": "Construção da sede na Travessa Irati, 175, com a Cozinha da Tia Régis, e criação da Horta Popular.",
+      "link": "",
+      "highlight": false,
+      "position": 4
+    },
+    {
+      "kind": "timeline",
+      "title": "01/2020",
+      "body": "Lei Aldir Blanc: finalização da sede e construção da Horta Popular.",
+      "link": "",
+      "highlight": false,
+      "position": 5
+    },
+    {
+      "kind": "timeline",
+      "title": "2020–2021",
+      "body": "Na pandemia, mais de 1 tonelada de alimentos, marmitas e produtos de higiene entregues, com a Agência Solano Trindade.",
+      "link": "",
+      "highlight": true,
+      "position": 6
+    },
+    {
+      "kind": "timeline",
+      "title": "07/2021",
+      "body": "Reforma da escada na comunidade Irati.",
+      "link": "",
+      "highlight": false,
+      "position": 7
+    },
+    {
+      "kind": "timeline",
+      "title": "09/2021",
+      "body": "Projeto contemplado pelo ProAC, realizado em 2022.",
+      "link": "",
+      "highlight": false,
+      "position": 8
+    },
+    {
+      "kind": "timeline",
+      "title": "10/2022",
+      "body": "Lei Paulo Gustavo: Cine Becos leva cinema à comunidade em 2023.",
+      "link": "",
+      "highlight": false,
+      "position": 9
+    },
+    {
+      "kind": "timeline",
+      "title": "2022–2023",
+      "body": "1º Projeto Coletivo com a Fundação Abrinq, com oficinas de capoeira e teatro.",
+      "link": "",
+      "highlight": false,
+      "position": 10
+    },
+    {
+      "kind": "timeline",
+      "title": "04/2023",
+      "body": "Inauguração da Biblioteca Comunitária da Kebrada e participação no ESPM Social.",
+      "link": "",
+      "highlight": false,
+      "position": 11
+    },
+    {
+      "kind": "timeline",
+      "title": "10/2023",
+      "body": "Construção de um playground na Irati.",
+      "link": "",
+      "highlight": false,
+      "position": 12
+    },
+    {
+      "kind": "timeline",
+      "title": "11/2023",
+      "body": "Construção de uma rampa de acessibilidade para o Espaço.",
+      "link": "",
+      "highlight": false,
+      "position": 13
+    },
+    {
+      "kind": "timeline",
+      "title": "01/2024",
+      "body": "O espaço passa a se chamar Espaço Cultura no Beco, e a horta, Horta Popular Comunidade Irati.",
+      "link": "",
+      "highlight": false,
+      "position": 14
+    },
+    {
+      "kind": "timeline",
+      "title": "06/2024",
+      "body": "Certificação como Ponto de Cultura pelo Ministério da Cultura e 1ª Roda de Conversa das Mulheres da Travessa Irati.",
+      "link": "",
+      "highlight": true,
+      "position": 15
+    },
+    {
+      "kind": "timeline",
+      "title": "07/2024",
+      "body": "Primeira troca de faixas de karatê das crianças, com o Tertolino Karatê.",
+      "link": "",
+      "highlight": false,
+      "position": 16
+    },
+    {
+      "kind": "timeline",
+      "title": "09/2024",
+      "body": "Projeto Erê Brincando, com a Fundação Abrinq.",
+      "link": "",
+      "highlight": false,
+      "position": 17
+    },
+    {
+      "kind": "timeline",
+      "title": "10/2024",
+      "body": "Teatro Nino Porcupino com interpretação em Libras e 1ª Feira das Hortas Comunitárias.",
+      "link": "",
+      "highlight": false,
+      "position": 18
+    },
+    {
+      "kind": "timeline",
+      "title": "03/2025",
+      "body": "8º Encontro de Angoleiras do Grupo de Capoeira Angola Irmãos Guerreiros.",
+      "link": "",
+      "highlight": false,
+      "position": 19
+    },
+    {
+      "kind": "timeline",
+      "title": "04/2025",
+      "body": "2ª Páscoa Solidária no Beco, com mais de 100 crianças, e o espetáculo Jogandança.",
+      "link": "",
+      "highlight": false,
+      "position": 20
+    },
+    {
+      "kind": "timeline",
+      "title": "05/2025",
+      "body": "Criação do projeto itinerante Cultura nos Becos.",
+      "link": "",
+      "highlight": false,
+      "position": 21
+    },
+    {
+      "kind": "timeline",
+      "title": "06/2025",
+      "body": "Campanha de cobertores com a ONG Ajudar Faz Bem e vacinação contra a gripe com a Secretaria de Saúde.",
+      "link": "",
+      "highlight": false,
+      "position": 22
+    },
+    {
+      "kind": "timeline",
+      "title": "07/2025",
+      "body": "Sarau Cultura no Beco e oficina de Batalha de Espada do projeto AFROGEEK.",
+      "link": "",
+      "highlight": false,
+      "position": 23
+    },
+    {
+      "kind": "timeline",
+      "title": "08/2025",
+      "body": "A turma de teatro apresenta a peça autoral “Um Sopro na Sala de Aula” no 1º Festival A Noite do Teatro.",
+      "link": "",
+      "highlight": false,
+      "position": 24
+    },
+    {
+      "kind": "timeline",
+      "title": "04/2026",
+      "body": "Páscoa no Beco reúne a criançada da comunidade.",
+      "link": "",
+      "highlight": false,
+      "position": 25
+    },
+    {
+      "kind": "timeline",
+      "title": "08/2026",
+      "body": "Formação sobre o ECA com a Fundação Abrinq e o coletivo Macaco Vive. Começam a Capoeira Angola para crianças e o Muay Thai.",
+      "link": "",
+      "highlight": false,
+      "position": 26
+    },
+    {
+      "kind": "timeline",
+      "title": "11/2026",
+      "body": "Reconhecimento pela Câmara Municipal como patrimônio cultural e educacional de Taboão da Serra.",
+      "link": "",
+      "highlight": true,
+      "position": 27
+    },
+    {
+      "kind": "timeline",
+      "title": "01/2027",
+      "body": "2º Angola no Beco celebra os 15 anos do Espaço e da capoeira na Irati.",
+      "link": "",
+      "highlight": false,
+      "position": 28
+    }
+  ]
+}

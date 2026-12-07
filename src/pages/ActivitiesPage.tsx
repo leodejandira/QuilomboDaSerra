@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom'
 import { listClasses } from '../api/content'
 import { ClassSchedule } from '../components/ClassSchedule'
-import { useSettings } from '../components/Layout'
 import { Location } from '../components/Location'
 import { SocialLinks } from '../components/SocialLinks'
-import { ATIVIDADES, EIXOS } from '../content/institucional'
 import { useAsync } from '../hooks/useAsync'
+import { useItems, useSettings } from '../lib/site'
 
 export function ActivitiesPage() {
   const settings = useSettings()
   const classes = useAsync(listClasses)
+  const activities = useItems('activity')
+  const axes = useItems('axis')
   const scheduled = new Set((classes.data ?? []).map((c) => c.title.toLowerCase()))
 
   return (
@@ -42,8 +43,8 @@ export function ActivitiesPage() {
             divulgados no Instagram e no WhatsApp.
           </p>
           <ul className="tags">
-            {ATIVIDADES.map((a) => (
-              <li key={a} className={scheduled.has(a.toLowerCase()) ? 'on' : undefined}>{a}</li>
+            {activities.map((a) => (
+              <li key={a.id} className={scheduled.has(a.title.toLowerCase()) ? 'on' : undefined}>{a.title}</li>
             ))}
           </ul>
         </div>
@@ -52,11 +53,11 @@ export function ActivitiesPage() {
       <section className="container section">
         <h2>Eixos de atuação</h2>
         <ul className="list-links">
-          {EIXOS.map((e) => (
-            <li key={e.slug}>
-              <Link to={`/publicacoes/${e.slug}`}>
-                <strong>{e.titulo}</strong>
-                <span>{e.texto}</span>
+          {axes.map((e) => (
+            <li key={e.id}>
+              <Link to={e.link ? `/publicacoes/${e.link}` : '/o-espaco'}>
+                <strong>{e.title}</strong>
+                <span>{e.body}</span>
               </Link>
             </li>
           ))}

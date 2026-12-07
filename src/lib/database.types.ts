@@ -21,6 +21,31 @@ export type SettingsRow = {
   facebook: string | null
   youtube: string | null
   email: string | null
+  about_intro: string
+  mission: string
+  vision: string
+  history: string
+  motto: string
+  legal_name: string
+  cnpj: string
+  culture_point_text: string
+  culture_point_id: string
+  culture_point_date: string
+  sdgs: number[]
+  logo_path: string | null
+  facade_path: string | null
+}
+
+export type ItemKind = 'value' | 'impact' | 'axis' | 'activity' | 'partner' | 'timeline'
+
+export type ItemRow = {
+  id: string
+  kind: ItemKind
+  title: string
+  body: string
+  link: string
+  highlight: boolean
+  position: number
 }
 
 export type PostRow = {
@@ -93,6 +118,7 @@ export type Database = {
       events: Table<EventRow, Omit<EventRow, Generated>>
       classes: Table<ClassRow, Omit<ClassRow, Generated>>
       photos: Table<PhotoRow, Omit<PhotoRow, Generated>>
+      institutional_items: Table<ItemRow, Omit<ItemRow, 'id'>>
       signups: {
         Row: SignupRow
         Insert: SignupInput

@@ -370,3 +370,26 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
   .hero__caption { display: none; }
   .intro { grid-template-columns: 1fr; gap: 1rem; }
 }
+
+/* painel: institucional */
+.institutional { display: grid; gap: 1.25rem; }
+.institutional > .card { scroll-margin-top: 1rem; }
+.subnav { display: flex; flex-wrap: wrap; gap: 0.4rem; position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 0.6rem 0; }
+.subnav a { padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--sand); color: var(--ink); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+.subnav a:hover { background: var(--yellow); }
+.list-editor { display: grid; gap: 0.25rem; scroll-margin-top: 3.5rem; }
+.list-editor__row { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: end; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.list-editor__new { background: var(--sand); border-radius: 10px; padding: 0.75rem; border-top: 0; margin-top: 0.5rem; }
+.list-editor__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; align-items: end; }
+.list-editor__fields label { display: grid; gap: 0.2rem; font-size: 0.82rem; font-weight: 600; }
+.list-editor__fields label.check { display: flex; align-items: center; gap: 0.4rem; }
+.list-editor__fields textarea { font-family: inherit; font-size: 0.92rem; }
+.list-editor__fields label:has(textarea) { grid-column: span 2; }
+.image-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 0.75rem; }
+.image-fields figure { margin: 0; display: grid; gap: 0.6rem; align-content: start; }
+.image-fields img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 10px; background: var(--sand); }
+.image-fields img.image-fields__logo { width: 120px; aspect-ratio: 1; object-fit: contain; background: transparent; }
+.image-fields figcaption { display: grid; gap: 0.35rem; }
+.sdg-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.4rem; margin: 0.75rem 0 1rem; }
+.sdg-picker label { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.6rem; border-left: 6px solid; background: var(--surface); border-radius: 6px; font-size: 0.9rem; }
+@media (max-width: 700px) { .list-editor__row { grid-template-columns: 1fr; } }

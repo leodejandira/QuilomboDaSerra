@@ -11,6 +11,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Prévia ao compartilhar o link (WhatsApp, Instagram, Facebook...).
+         A imagem fica no Supabase (media/site/og-image) e é trocada pelo painel.
          __ORIGIN__ é trocado pelo endereço real do site pelo Nginx (veja nginx.conf.template). -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -18,7 +19,7 @@
     <meta property="og:title" content="Espaço Cultura no Beco" />
     <meta property="og:description" content="Cultura, formação, convivência e transformação social no Jardim Trianon, em Taboão da Serra. Atividades gratuitas: venha participar!" />
     <meta property="og:url" content="__ORIGIN__/" />
-    <meta property="og:image" content="__ORIGIN__/og-image.jpg" />
+    <meta property="og:image" content="%VITE_SUPABASE_URL%/storage/v1/object/public/media/site/og-image" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
