@@ -573,27 +573,11 @@
     },
     {
       "kind": "support",
-      "title": "Doação em dinheiro",
-      "body": "Fale com a gente pelo WhatsApp para doar e saber como a sua contribuição é usada.",
-      "link": "",
-      "highlight": false,
-      "position": 0
-    },
-    {
-      "kind": "support",
       "title": "Natal Solidário",
       "body": "Apadrinhe uma criança do projeto com roupa, calçado e brinquedo.",
       "link": "",
       "highlight": false,
-      "position": 1
-    },
-    {
-      "kind": "support",
-      "title": "Alimentos, roupas e brinquedos",
-      "body": "Recebemos doações para as ações solidárias e as festas da comunidade.",
-      "link": "",
-      "highlight": false,
-      "position": 2
+      "position": 0
     },
     {
       "kind": "support",
@@ -601,7 +585,7 @@
       "body": "Vista a camisa do Espaço: R$ 70.",
       "link": "",
       "highlight": false,
-      "position": 3
+      "position": 1
     },
     {
       "kind": "support",
@@ -609,7 +593,7 @@
       "body": "Professores, oficineiros e voluntários fazem o Espaço acontecer. Venha somar!",
       "link": "",
       "highlight": false,
-      "position": 4
+      "position": 2
     },
     {
       "kind": "recognition",
