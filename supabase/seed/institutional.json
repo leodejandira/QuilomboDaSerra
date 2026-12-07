@@ -20,7 +20,11 @@
       11,
       16,
       17
-    ]
+    ],
+    "donation_text": "O Espaço Cultura no Beco é mantido pela comunidade, por parceiros e por doações. Toda ajuda faz diferença: dinheiro, itens, tempo ou talento.",
+    "donation_pix": "",
+    "donation_url": "",
+    "hero_badge": "Patrimônio cultural e educacional de Taboão da Serra"
   },
   "items": [
     {
@@ -554,7 +558,7 @@
     {
       "kind": "timeline",
       "title": "11/2026",
-      "body": "Reconhecimento pela Câmara Municipal como patrimônio cultural e educacional de Taboão da Serra.",
+      "body": "A Câmara Municipal aprova o PL nº 119/2026, que reconhece o Espaço como organização de interesse social e patrimônio cultural e educacional de Taboão da Serra.",
       "link": "",
       "highlight": true,
       "position": 27
@@ -566,6 +570,54 @@
       "link": "",
       "highlight": false,
       "position": 28
+    },
+    {
+      "kind": "support",
+      "title": "Doação em dinheiro",
+      "body": "Fale com a gente pelo WhatsApp para doar e saber como a sua contribuição é usada.",
+      "link": "",
+      "highlight": false,
+      "position": 0
+    },
+    {
+      "kind": "support",
+      "title": "Natal Solidário",
+      "body": "Apadrinhe uma criança do projeto com roupa, calçado e brinquedo.",
+      "link": "",
+      "highlight": false,
+      "position": 1
+    },
+    {
+      "kind": "support",
+      "title": "Alimentos, roupas e brinquedos",
+      "body": "Recebemos doações para as ações solidárias e as festas da comunidade.",
+      "link": "",
+      "highlight": false,
+      "position": 2
+    },
+    {
+      "kind": "support",
+      "title": "Camiseta No Beco",
+      "body": "Vista a camisa do Espaço: R$ 70.",
+      "link": "",
+      "highlight": false,
+      "position": 3
+    },
+    {
+      "kind": "support",
+      "title": "Seja voluntário",
+      "body": "Professores, oficineiros e voluntários fazem o Espaço acontecer. Venha somar!",
+      "link": "",
+      "highlight": false,
+      "position": 4
+    },
+    {
+      "kind": "recognition",
+      "title": "Patrimônio cultural e educacional de Taboão da Serra",
+      "body": "O Projeto de Lei nº 119/2026, aprovado pela Câmara Municipal em 17/11/2026, autoriza o reconhecimento do Espaço como organização de interesse social e patrimônio cultural e educacional do município.",
+      "link": "",
+      "highlight": false,
+      "position": 0
     }
   ]
 }

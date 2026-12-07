@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireAdmin } from './auth/RequireAdmin'
@@ -21,6 +22,9 @@ import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { PostPage } from './pages/PostPage'
 import { SignupPage } from './pages/SignupPage'
+import { SupportPage } from './pages/SupportPage'
+
+const BackupAdmin = lazy(() => import('./pages/admin/BackupAdmin').then((m) => ({ default: m.BackupAdmin })))
 
 export function App() {
   return (
@@ -35,6 +39,7 @@ export function App() {
             <Route path="atividades" element={<ActivitiesPage />} />
             <Route path="aulas" element={<Navigate to="/atividades" replace />} />
             <Route path="galeria" element={<GalleryPage />} />
+            <Route path="apoie" element={<SupportPage />} />
             <Route path="inscricao" element={<SignupPage />} />
             <Route path="admin/login" element={<Login />} />
             <Route path="*" element={<NotFound />} />
@@ -52,6 +57,7 @@ export function App() {
             <Route path="aulas" element={<ClassesAdmin />} />
             <Route path="inscricoes" element={<SignupsAdmin />} />
             <Route path="institucional" element={<InstitutionalAdmin />} />
+            <Route path="backup" element={<Suspense fallback={<p className="muted">Carregando…</p>}><BackupAdmin /></Suspense>} />
             <Route path="informacoes" element={<SettingsForm />} />
           </Route>
         </Routes>

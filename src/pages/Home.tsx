@@ -3,9 +3,10 @@ import { listClasses, listPhotos, listPosts, listUpcomingEvents } from '../api/c
 import { ClassSchedule } from '../components/ClassSchedule'
 import { EventItem } from '../components/EventItem'
 import { Hero } from '../components/Hero'
-import { Axes, CultureSeal, ImpactNumbers, Partners, SdgList } from '../components/Institutional'
+import { Axes, ImpactNumbers, Partners, Recognitions, SdgList } from '../components/Institutional'
 import { Location } from '../components/Location'
 import { PostCarousel } from '../components/PostCarousel'
+import { Support } from '../components/Support'
 import { useAsync } from '../hooks/useAsync'
 import { useSettings } from '../lib/site'
 
@@ -28,6 +29,8 @@ export function Home() {
           <ImpactNumbers />
         </div>
       </section>
+
+      <Support id="apoie" />
 
       <section className="container section intro">
         <div>
@@ -80,7 +83,7 @@ export function Home() {
 
       <section className="band band--ink">
         <div className="container grid-2">
-          <CultureSeal />
+          <Recognitions />
           <div>
             <p className="eyebrow">Parcerias e articulações</p>
             <Partners />

@@ -9,6 +9,7 @@ const TABS = [
   { to: '/admin/inscricoes', label: 'Inscrições' },
   { to: '/admin/institucional', label: 'Institucional' },
   { to: '/admin/informacoes', label: 'Contato e redes' },
+  { to: '/admin/backup', label: 'Backup' },
 ]
 
 export function AdminLayout() {

@@ -58,6 +58,24 @@ export function CultureSeal() {
   )
 }
 
+/** Reconhecimentos (itens do painel) e a certificação de Ponto de Cultura. */
+export function Recognitions() {
+  const items = useItems('recognition')
+  return (
+    <div className="recognitions">
+      {items.map((r) => (
+        <div key={r.id} className="seal">
+          <p className="eyebrow">Reconhecimento</p>
+          <h3>{r.title}</h3>
+          {r.body && <p>{r.body}</p>}
+          {r.link && <a href={r.link} target="_blank" rel="noreferrer">Saiba mais →</a>}
+        </div>
+      ))}
+      <CultureSeal />
+    </div>
+  )
+}
+
 export function Partners() {
   const items = useItems('partner')
   return (

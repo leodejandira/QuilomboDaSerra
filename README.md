@@ -19,14 +19,15 @@ Custo: **zero**.
 
 | Rota                  | Conteúdo                                                                                  |
 |-----------------------|-------------------------------------------------------------------------------------------|
-| `/`                   | Fotos do Espaço, números de impacto, quem somos, eixos de atuação, publicações, agenda, atividades da semana, Ponto de Cultura e parceiros, ODS e mapa |
+| `/`                   | Selo de patrimônio, fotos do Espaço, números de impacto, faixa Apoie o Espaço, quem somos, eixos de atuação, publicações, agenda, atividades da semana, reconhecimentos, Ponto de Cultura e parceiros, ODS e mapa |
 | `/o-espaco`           | História (Dona Rosa, 2000), missão, visão, valores, linha do tempo 2000–2027, certificação |
 | `/atividades`         | Grade semanal com professores e lista de todas as atividades                             |
 | `/eventos`            | Calendário mensal e próximos eventos                                                     |
 | `/galeria`            | Fotos com ampliação                                                                       |
+| `/apoie`              | Doações (Pix e link quando cadastrados, botão do WhatsApp), formas de apoiar e reconhecimentos |
 | `/publicacoes/:slug`  | Capoeira Angola, formação e artes, horta, rodas de conversa, ações solidárias, Abrinq     |
 | `/inscricao`          | Pré-inscrição (responsável para menores de 18, consentimento LGPD)                         |
-| `/admin`              | Painel: publicações, fotos, eventos, atividades, inscrições (com planilha CSV), informações |
+| `/admin`              | Painel: publicações, fotos, eventos, atividades, inscrições (com planilha CSV), institucional, informações, backup |
 
 ## Onde fica cada conteúdo
 
@@ -39,8 +40,13 @@ Tudo é editável no painel (`/admin`):
 | Eventos         | agenda                                                                                            |
 | Atividades      | grade semanal (dia, horário, professor)                                                           |
 | Inscrições      | pré-inscrições recebidas, planilha CSV                                                            |
-| Institucional   | missão, visão, história, lema, razão social, CNPJ, Ponto de Cultura, logo, fachada, imagem de prévia de links, números de impacto, valores, eixos, lista de atividades, parceiros, linha do tempo e ODS |
+| Institucional   | missão, visão, história, lema, razão social, CNPJ, Ponto de Cultura, logo, fachada, imagem de prévia de links, selo do topo, doações (texto, Pix, link), formas de apoiar, reconhecimentos, números de impacto, valores, eixos, lista de atividades, parceiros, linha do tempo e ODS |
 | Contato e redes | nome, frase, endereço, WhatsApp, Instagram, Facebook, YouTube, e-mail                              |
+| Backup          | baixa um .zip com todo o conteúdo e as imagens; restaura um .zip (substitui tudo, pede confirmação) |
+
+### Backup
+
+O .zip tem `backup.json` (todas as tabelas de conteúdo) e a pasta `media/` (imagens usadas pelo site). Pré-inscrições só entram se marcadas, porque têm dados pessoais (LGPD). Logins de administradores não entram. A restauração envia as imagens e depois troca as tabelas numa única transação (função `restore_content`, só para admins): se algo falhar, nada muda.
 
 Ficam no código só os nomes e as cores oficiais dos 17 ODS (`src/lib/sdg.ts`), os títulos das seções e o ícone da aba do navegador (`public/favicon.png`).
 

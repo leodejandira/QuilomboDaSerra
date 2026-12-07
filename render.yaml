@@ -1,7 +1,7 @@
 # Blueprint do Render: New → Blueprint → selecione este repositório.
 services:
   - type: web
-    name: quilombo-da-serra
+    name: espaco-cultura-no-beco
     runtime: docker
     plan: free
     region: virginia

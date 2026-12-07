@@ -10,6 +10,9 @@ import { ListEditor } from './ListEditor'
 
 const SECTIONS = [
   ['textos', 'Textos'],
+  ['doacoes', 'Doações'],
+  ['support', 'Formas de apoiar'],
+  ['recognition', 'Reconhecimentos'],
   ['imagens', 'Imagens'],
   ['impact', 'Números'],
   ['value', 'Valores'],
@@ -34,6 +37,7 @@ function TextsForm({ settings, onSaved }: { settings: SettingsRow; onSaved: (s: 
     void run(async () => {
       onSaved(
         await saveSettings({
+          hero_badge: text('hero_badge'),
           about_intro: text('about_intro'),
           mission: text('mission'),
           vision: text('vision'),
@@ -53,6 +57,11 @@ function TextsForm({ settings, onSaved }: { settings: SettingsRow; onSaved: (s: 
   return (
     <form className="card form" id="textos" onSubmit={onSubmit}>
       <h2>Textos</h2>
+      <label>
+        Selo de destaque no topo da página inicial
+        <input name="hero_badge" defaultValue={settings.hero_badge} placeholder="Patrimônio cultural e educacional de Taboão da Serra" />
+        <small className="muted">Deixe vazio para esconder.</small>
+      </label>
       <label>Apresentação da página “O Espaço”<textarea name="about_intro" rows={2} defaultValue={settings.about_intro} /></label>
       <label>Missão<textarea name="mission" rows={3} defaultValue={settings.mission} /></label>
       <label>Visão<textarea name="vision" rows={3} defaultValue={settings.vision} /></label>
@@ -83,6 +92,52 @@ function TextsForm({ settings, onSaved }: { settings: SettingsRow; onSaved: (s: 
       {error && <p className="error">{error}</p>}
       {saved && <p className="success">Textos salvos.</p>}
       <button disabled={busy}>{busy ? 'Salvando…' : 'Salvar textos'}</button>
+    </form>
+  )
+}
+
+function DonationForm({ settings, onSaved }: { settings: SettingsRow; onSaved: (s: SettingsRow) => void }) {
+  const { busy, error, run } = useAction()
+  const [saved, setSaved] = useState(false)
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    const text = (name: string) => String(form.get(name) ?? '').trim()
+    setSaved(false)
+    void run(async () => {
+      onSaved(
+        await saveSettings({
+          donation_text: text('donation_text'),
+          donation_pix: text('donation_pix'),
+          donation_url: text('donation_url'),
+        }),
+      )
+      setSaved(true)
+    })
+  }
+
+  return (
+    <form className="card form" id="doacoes" onSubmit={onSubmit}>
+      <h2>Doações</h2>
+      <p className="muted small">
+        A faixa “Apoie o Espaço” aparece no Início, em O Espaço e em /apoie. O botão “Quero doar” sempre abre o
+        WhatsApp cadastrado em Contato e redes. Pix e link só aparecem quando preenchidos.
+      </p>
+      <label>Texto<textarea name="donation_text" rows={3} defaultValue={settings.donation_text} /></label>
+      <div className="grid-2">
+        <label>
+          Chave Pix
+          <input name="donation_pix" defaultValue={settings.donation_pix} placeholder="CNPJ, e-mail, telefone ou chave aleatória" />
+        </label>
+        <label>
+          Link de doação online
+          <input name="donation_url" type="url" defaultValue={settings.donation_url} placeholder="https://…" />
+        </label>
+      </div>
+      {error && <p className="error">{error}</p>}
+      {saved && <p className="success">Doações salvas.</p>}
+      <button disabled={busy}>{busy ? 'Salvando…' : 'Salvar doações'}</button>
     </form>
   )
 }
@@ -204,6 +259,26 @@ export function InstitutionalAdmin() {
       </nav>
 
       <TextsForm settings={s} onSaved={settings.setData} />
+      <DonationForm settings={s} onSaved={settings.setData} />
+      <ListEditor
+        kind="support"
+        title="Formas de apoiar"
+        hint="Cartões ao lado do texto de doação."
+        fields={[
+          { key: 'title', label: 'Forma de apoiar', type: 'text', placeholder: 'Seja voluntário' },
+          { key: 'body', label: 'Descrição', type: 'textarea' },
+        ]}
+      />
+      <ListEditor
+        kind="recognition"
+        title="Reconhecimentos"
+        hint="Aparecem junto ao Ponto de Cultura (Início, O Espaço e Apoie). Coloque aqui o número da lei quando sair."
+        fields={[
+          { key: 'title', label: 'Reconhecimento', type: 'text' },
+          { key: 'body', label: 'Descrição', type: 'textarea' },
+          { key: 'link', label: 'Link (opcional)', type: 'text', placeholder: 'https://…' },
+        ]}
+      />
       <ImagesForm settings={s} reload={settings.reload} />
 
       <ListEditor

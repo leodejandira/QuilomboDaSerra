@@ -1,4 +1,5 @@
-import { CultureSeal, ImpactNumbers, Partners, SdgList, Timeline, Values } from '../components/Institutional'
+import { ImpactNumbers, Partners, Recognitions, SdgList, Timeline, Values } from '../components/Institutional'
+import { Support } from '../components/Support'
 import { RichText } from '../lib/richtext'
 import { useSettings } from '../lib/site'
 
@@ -51,13 +52,15 @@ export function AboutPage() {
 
       <section className="band band--ink">
         <div className="container grid-2">
-          <CultureSeal />
+          <Recognitions />
           <div>
             <p className="eyebrow">Parcerias e articulações</p>
             <Partners />
           </div>
         </div>
       </section>
+
+      <Support />
 
       {s.sdgs.length > 0 && (
         <section className="container section">

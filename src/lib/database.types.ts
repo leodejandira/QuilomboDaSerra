@@ -1,6 +1,8 @@
 // Tipos do schema (supabase gen types typescript), reduzidos ao necessário.
 // Regerar: npx supabase gen types typescript --project-id <ref> > src/lib/database.types.ts
 
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
 type Table<Row, Insert, Update = Partial<Insert>> = {
   Row: Row
   Insert: Insert
@@ -34,9 +36,13 @@ export type SettingsRow = {
   sdgs: number[]
   logo_path: string | null
   facade_path: string | null
+  donation_text: string
+  donation_pix: string
+  donation_url: string
+  hero_badge: string
 }
 
-export type ItemKind = 'value' | 'impact' | 'axis' | 'activity' | 'partner' | 'timeline'
+export type ItemKind = 'value' | 'impact' | 'axis' | 'activity' | 'partner' | 'timeline' | 'support' | 'recognition'
 
 export type ItemRow = {
   id: string
@@ -135,7 +141,10 @@ export type Database = {
       }
     }
     Views: { [_ in never]: never }
-    Functions: { is_admin: { Args: Record<PropertyKey, never>; Returns: boolean } }
+    Functions: {
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      restore_content: { Args: { payload: Json }; Returns: undefined }
+    }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }
   }

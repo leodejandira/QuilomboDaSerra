@@ -393,3 +393,30 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
 .sdg-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.4rem; margin: 0.75rem 0 1rem; }
 .sdg-picker label { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.6rem; border-left: 6px solid; background: var(--surface); border-radius: 6px; font-size: 0.9rem; }
 @media (max-width: 700px) { .list-editor__row { grid-template-columns: 1fr; } }
+
+/* apoie */
+.support { background: var(--green-soft); padding-block: 3rem; border-top: 8px solid var(--green); }
+.support__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: start; }
+.support h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); }
+.support .eyebrow { color: var(--green); }
+.support__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+.support__ways { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+.support__ways li { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.1rem; border: 1px solid #c4dbbd; }
+.support__ways h3 { font-size: 1.35rem; margin-bottom: 0.3rem; color: var(--green); }
+.support__ways p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+.pix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; background: var(--surface); border: 1px dashed var(--green); border-radius: 12px; padding: 0.75rem 1rem; }
+.pix__label { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); }
+.pix__key { font-size: 1rem; background: none; padding: 0; word-break: break-all; flex: 1; min-width: 12ch; }
+
+/* selo de destaque e reconhecimentos */
+.hero__badge { display: inline-block; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 0.85rem; padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 0.9rem; }
+.recognitions { display: grid; gap: 1.75rem; }
+.recognitions .seal + .seal { border-top: 1px solid #4a443c; padding-top: 1.5rem; }
+.recognitions a { color: var(--yellow); }
+@media (max-width: 860px) { .support__inner { grid-template-columns: 1fr; } }
+
+/* backup */
+.stack { display: grid; gap: 1.5rem; max-width: 760px; }
+.warning { background: #fdf3d6; border-left: 4px solid var(--yellow); padding: 0.6rem 0.8rem; border-radius: 6px; }
+.backup-summary { display: grid; gap: 0.75rem; background: var(--paper); border: 1px solid #e5dcc6; border-radius: var(--radius); padding: 1rem; }
+.backup-summary ul { margin: 0; padding-left: 1.2rem; }

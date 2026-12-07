@@ -13,6 +13,7 @@ const NAV = [
   { to: '/atividades', label: 'Atividades' },
   { to: '/eventos', label: 'Agenda' },
   { to: '/galeria', label: 'Galeria' },
+  { to: '/apoie', label: 'Apoie' },
 ]
 
 async function loadSite(): Promise<SiteData> {
