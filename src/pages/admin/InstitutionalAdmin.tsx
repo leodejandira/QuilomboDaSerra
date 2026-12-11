@@ -13,6 +13,7 @@ const SECTIONS = [
   ['doacoes', 'Doações'],
   ['support', 'Formas de apoiar'],
   ['recognition', 'Reconhecimentos'],
+  ['document', 'Prestação de contas'],
   ['imagens', 'Imagens'],
   ['impact', 'Números'],
   ['value', 'Valores'],
@@ -277,6 +278,18 @@ export function InstitutionalAdmin() {
           { key: 'title', label: 'Reconhecimento', type: 'text' },
           { key: 'body', label: 'Descrição', type: 'textarea' },
           { key: 'link', label: 'Link (opcional)', type: 'text', placeholder: 'https://…' },
+        ]}
+      />
+      <ListEditor
+        kind="document"
+        title="Prestação de contas"
+        hint="Documentos públicos na página Apoie (relatórios, balanços, prestação de contas de editais, estatuto). Envie um PDF ou cole um link (por exemplo, do Google Drive). A seção só aparece com pelo menos um documento."
+        fields={[
+          { key: 'title', label: 'Documento', type: 'text', placeholder: 'Balanço financeiro' },
+          { key: 'body', label: 'Descrição (opcional)', type: 'textarea', placeholder: 'Receitas, doações e despesas' },
+          { key: 'period', label: 'Ano ou período (opcional)', type: 'text', placeholder: '2026' },
+          { key: 'file_path', label: 'Arquivo PDF', type: 'pdf' },
+          { key: 'link', label: 'Ou link externo', type: 'text', placeholder: 'https://…' },
         ]}
       />
       <ImagesForm settings={s} reload={settings.reload} />

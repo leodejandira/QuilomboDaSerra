@@ -61,6 +61,16 @@ export async function uploadCover(file: File): Promise<string> {
   return path
 }
 
+/** Envia um PDF da prestação de contas; o nome do arquivo vira parte do caminho para facilitar o download. */
+export async function uploadDocument(file: File): Promise<string> {
+  if (file.type !== 'application/pdf') throw new Error('Envie um arquivo PDF.')
+  if (file.size > 10 * 1024 * 1024) throw new Error('O PDF passa de 10 MB. Comprima o arquivo e tente de novo.')
+  const name = file.name.replace(/\.pdf$/i, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'documento'
+  const path = `docs/${crypto.randomUUID().slice(0, 8)}-${name}.pdf`
+  unwrap(await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: 'application/pdf' }))
+  return path
+}
+
 export async function removeMedia(path: string): Promise<void> {
   unwrap(await supabase.storage.from(MEDIA_BUCKET).remove([path]))
 }

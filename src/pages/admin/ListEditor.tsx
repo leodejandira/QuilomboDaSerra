@@ -1,29 +1,38 @@
 import type { FormEvent } from 'react'
-import { deleteItem, listItems, listPosts, saveItem } from '../../api/content'
+import { deleteItem, listItems, listPosts, removeMedia, saveItem, uploadDocument } from '../../api/content'
 import { useAction } from '../../hooks/useAction'
 import { useAsync } from '../../hooks/useAsync'
 import type { ItemKind, ItemRow } from '../../lib/database.types'
+import { mediaUrl } from '../../lib/supabase'
 
-type FieldKey = 'title' | 'body' | 'link' | 'highlight'
+type FieldKey = 'title' | 'body' | 'link' | 'highlight' | 'period' | 'file_path'
 
 export type Field = {
   key: FieldKey
   label: string
-  type: 'text' | 'textarea' | 'checkbox' | 'post'
+  type: 'text' | 'textarea' | 'checkbox' | 'post' | 'pdf'
   placeholder?: string
 }
 
 type Props = { kind: ItemKind; title: string; hint?: string; fields: Field[] }
 
-function readItem(form: FormData, kind: ItemKind, position: number): Omit<ItemRow, 'id'> {
+function readItem(form: FormData, kind: ItemKind, position: number, item?: ItemRow): Omit<ItemRow, 'id'> {
   return {
     kind,
     position,
     title: String(form.get('title') ?? '').trim(),
     body: String(form.get('body') ?? '').trim(),
-    link: String(form.get('link') ?? ''),
+    link: String(form.get('link') ?? '').trim(),
     highlight: form.has('highlight'),
+    period: String(form.get('period') ?? item?.period ?? '').trim(),
+    file_path: item?.file_path ?? null,
   }
+}
+
+/** Arquivo escolhido no campo de PDF, se houver. */
+function chosenFile(form: FormData): File | null {
+  const f = form.get('file')
+  return f instanceof File && f.size > 0 ? f : null
 }
 
 /** Editor de uma lista institucional: editar, reordenar, excluir e adicionar itens. */
@@ -40,6 +49,22 @@ export function ListEditor({ kind, title, hint, fields }: Props) {
         return (
           <label key={f.key} className="check" htmlFor={id}>
             <input id={id} type="checkbox" name={f.key} defaultChecked={item?.highlight} /> {f.label}
+          </label>
+        )
+      }
+      if (f.type === 'pdf') {
+        return (
+          <label key={f.key} htmlFor={id}>
+            {f.label}
+            <input id={id} type="file" name="file" accept="application/pdf" />
+            {item?.file_path ? (
+              <small>
+                Atual: <a href={mediaUrl(item.file_path)} target="_blank" rel="noreferrer">{item.file_path.split('/').pop()}</a>
+                {' '}· escolha outro para trocar
+              </small>
+            ) : (
+              <small className="muted">PDF de até 10 MB</small>
+            )}
           </label>
         )
       }
@@ -73,7 +98,12 @@ export function ListEditor({ kind, title, hint, fields }: Props) {
     const form = e.currentTarget
     const position = item?.position ?? (list.length ? Math.max(...list.map((i) => i.position)) + 1 : 0)
     void run(async () => {
-      await saveItem(readItem(new FormData(form), kind, position), item?.id)
+      const data = new FormData(form)
+      const row = readItem(data, kind, position, item)
+      const file = chosenFile(data)
+      if (file) row.file_path = await uploadDocument(file)
+      await saveItem(row, item?.id)
+      if (file && item?.file_path) await removeMedia(item.file_path).catch(() => undefined)
       if (!item) form.reset()
       await items.reload()
     })
@@ -98,6 +128,7 @@ export function ListEditor({ kind, title, hint, fields }: Props) {
     if (!window.confirm(`Excluir "${item.title}"?`)) return
     void run(async () => {
       await deleteItem(item.id)
+      if (item.file_path) await removeMedia(item.file_path).catch(() => undefined)
       await items.reload()
     })
   }

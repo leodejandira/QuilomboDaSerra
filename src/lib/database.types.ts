@@ -42,7 +42,7 @@ export type SettingsRow = {
   hero_badge: string
 }
 
-export type ItemKind = 'value' | 'impact' | 'axis' | 'activity' | 'partner' | 'timeline' | 'support' | 'recognition'
+export type ItemKind = 'value' | 'impact' | 'axis' | 'activity' | 'partner' | 'timeline' | 'support' | 'recognition' | 'document'
 
 export type ItemRow = {
   id: string
@@ -52,6 +52,10 @@ export type ItemRow = {
   link: string
   highlight: boolean
   position: number
+  /** Ano ou período do documento (prestação de contas). */
+  period: string
+  /** PDF no bucket "media" (prestação de contas). */
+  file_path: string | null
 }
 
 export type PostRow = {

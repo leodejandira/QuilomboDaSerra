@@ -24,7 +24,7 @@ Custo: **zero**.
 | `/atividades`         | Grade semanal com professores e lista de todas as atividades                             |
 | `/eventos`            | Calendário mensal e próximos eventos                                                     |
 | `/galeria`            | Fotos com ampliação                                                                       |
-| `/apoie`              | Doações (Pix e link quando cadastrados, botão do WhatsApp), formas de apoiar e reconhecimentos |
+| `/apoie`              | Doações (Pix e link quando cadastrados, botão do WhatsApp), formas de apoiar, prestação de contas (PDFs e links) e reconhecimentos |
 | `/publicacoes/:slug`  | Capoeira Angola, formação e artes, horta, rodas de conversa, ações solidárias, Abrinq     |
 | `/inscricao`          | Pré-inscrição (responsável para menores de 18, consentimento LGPD)                         |
 | `/admin`              | Painel: publicações, fotos, eventos, atividades, inscrições (com planilha CSV), institucional, informações, backup |
@@ -40,7 +40,7 @@ Tudo é editável no painel (`/admin`):
 | Eventos         | agenda                                                                                            |
 | Atividades      | grade semanal (dia, horário, professor)                                                           |
 | Inscrições      | pré-inscrições recebidas, planilha CSV                                                            |
-| Institucional   | missão, visão, história, lema, razão social, CNPJ, Ponto de Cultura, logo, fachada, imagem de prévia de links, selo do topo, doações (texto, Pix, link), formas de apoiar, reconhecimentos, números de impacto, valores, eixos, lista de atividades, parceiros, linha do tempo e ODS |
+| Institucional   | missão, visão, história, lema, razão social, CNPJ, Ponto de Cultura, logo, fachada, imagem de prévia de links, selo do topo, doações (texto, Pix, link), formas de apoiar, reconhecimentos, prestação de contas (PDF até 10 MB ou link), números de impacto, valores, eixos, lista de atividades, parceiros, linha do tempo e ODS |
 | Contato e redes | nome, frase, endereço, WhatsApp, Instagram, Facebook, YouTube, e-mail                              |
 | Backup          | baixa um .zip com todo o conteúdo e as imagens; restaura um .zip (substitui tudo, pede confirmação) |
 

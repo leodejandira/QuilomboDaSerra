@@ -46,7 +46,7 @@ const LABELS: Record<ContentTable, string> = {
 
 const MIME: Record<string, string> = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
-  gif: 'image/gif', svg: 'image/svg+xml', avif: 'image/avif',
+  gif: 'image/gif', svg: 'image/svg+xml', avif: 'image/avif', pdf: 'application/pdf',
 }
 
 function referencedFiles(tables: Backup['tables']): string[] {
@@ -55,6 +55,7 @@ function referencedFiles(tables: Backup['tables']): string[] {
     s.logo_path, s.facade_path,
     ...(tables.posts ?? []).map((p) => p.cover_path),
     ...(tables.photos ?? []).map((p) => p.path),
+    ...(tables.institutional_items ?? []).map((i) => i.file_path),
   ]
   return [...new Set(paths.filter((p): p is string => typeof p === 'string' && p !== ''))]
 }

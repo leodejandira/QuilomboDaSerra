@@ -443,3 +443,27 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); ou
 .warning { background: #fdf3d6; border-left: 4px solid var(--yellow); padding: 0.6rem 0.8rem; border-radius: 6px; }
 .backup-summary { display: grid; gap: 0.75rem; background: var(--paper); border: 1px solid #e5dcc6; border-radius: var(--radius); padding: 1rem; }
 .backup-summary ul { margin: 0; padding-left: 1.2rem; }
+
+/* prestação de contas */
+.docs { background: var(--surface); border: 1px solid #e5dcc6; border-radius: 16px; padding: 1.6rem 1.8rem; }
+.docs h2 { font-size: clamp(2rem, 4vw, 2.6rem); }
+.docs > .muted { margin: 0; }
+.docs__eyebrow { color: var(--green); }
+.docs__list { list-style: none; padding: 0; margin: 1.2rem 0 0; border-top: 1px solid #e5dcc6; }
+.docs__list li { display: grid; grid-template-columns: auto 1fr auto auto; gap: 1rem; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid #e5dcc6; }
+.docs__list strong { display: block; }
+.docs__list small { color: var(--muted); font-size: 0.88rem; }
+.docs__badge { font-weight: 800; font-size: 0.7rem; background: var(--red); color: #fff; border-radius: 6px; padding: 0.3rem 0.45rem; }
+.docs__badge--link { background: var(--ink); }
+.docs__period { font-weight: 700; font-size: 0.8rem; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 0.25rem 0.6rem; }
+.docs__open { border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.4rem 0.9rem; font-weight: 700; font-size: 0.85rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.docs__open:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 600px) {
+  .docs { padding: 1.2rem; }
+  .docs__list li { grid-template-columns: auto 1fr; }
+  .docs__period { justify-self: start; grid-column: 2; }
+  .docs__open { grid-column: 1 / -1; text-align: center; }
+}
+.list-editor__fields label { min-width: 0; }
+.list-editor__fields input[type='file'] { width: 100%; max-width: 100%; min-width: 0; font-size: 0.85rem; padding: 0.5rem; }
+.list-editor__fields label small { display: block; overflow-wrap: anywhere; }
